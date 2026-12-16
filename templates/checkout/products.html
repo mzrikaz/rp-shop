@@ -1,0 +1,19 @@
+{# Products: cart mode (fixed quantities from the cart as hidden qty_<id>, checked again by the server) or the
+   product rows of a funnel form. checkout.js adds the − and + buttons and updates [data-rps-line] from the quote. #}
+{% if cart %}
+{% for l in cart.lines %}<input type="hidden" name="qty_{{ l.id }}" value="{{ l.qty }}">{% endfor %}
+<input type="hidden" name="rps_cart" value="1"><p class="rps-cart-edit"><a href="{{ cart.url }}">{{ __("Change your cart") }}</a></p>
+{% else %}
+<section class="rps-section rps-products">
+<h3>{{ __("Your products") }}</h3>
+<div class="rps-products-head" aria-hidden="true"><span>{{ __("Product") }}</span><span>{{ __("Quantity") }}</span><span>{{ __("Price") }}</span></div>
+{% for p in products %}
+<div class="rps-product">
+{% if p.in_stock %}<label class="rps-product-name" for="rps-qty-{{ p.id }}">{{ p.title }}<span class="rps-visually-hidden">, {{ __("quantity") }}</span></label>
+<span class="rps-stepper"><button type="button" class="rps-step-btn" data-rps-dec aria-controls="rps-qty-{{ p.id }}" aria-label="{{ __("One less") }}" hidden>−</button><input id="rps-qty-{{ p.id }}" name="qty_{{ p.id }}" type="number" inputmode="numeric" min="{{ p.min }}" max="{{ p.max }}" step="1" value="{{ p.value }}"{% if p.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}><button type="button" class="rps-step-btn" data-rps-inc aria-controls="rps-qty-{{ p.id }}" aria-label="{{ __("One more") }}" hidden>+</button></span>
+{% else %}<span class="rps-product-name">{{ p.title }}</span><span class="rps-stock-out">{{ __("Out of stock") }}</span>{% endif %}
+<span class="rps-product-price" data-rps-line="{{ p.id }}" data-rps-unit="{{ p.unit }}" data-rps-unit-was="{{ p.unit_was }}" aria-live="polite" aria-atomic="true">{% if p.was %}<del><span class="rps-visually-hidden">{{ __("Was") }} </span>{{ p.was }}</del> <ins><span class="rps-visually-hidden">{{ __("Now") }} </span>{{ p.now }}</ins>{% else %}{{ p.now }}{% endif %}</span>
+</div>
+{% endfor %}
+</section>
+{% endif %}

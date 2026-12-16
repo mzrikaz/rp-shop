@@ -1,0 +1,15 @@
+/* Product gallery box (product editor). Admin design system tokens only. */
+.rps-gallery-list { display: flex; flex-wrap: wrap; gap: var(--rp-space-2); margin: 0 0 var(--rp-space-2); padding: 0; list-style: none; }
+.rps-gallery-list li { display: flex; flex-direction: column; align-items: center; gap: var(--rp-space-1); margin: 0; }
+.rps-gallery-list img { display: block; width: 72px; height: 72px; max-width: 100%; object-fit: cover; border: var(--rp-line); border-radius: var(--rp-radius); }
+.rps-gallery-actions { display: flex; gap: var(--rp-space-1); }
+/* Product options box. */
+.rps-opt-attrs td { vertical-align: top; }
+.rps-opt-attrs input[type="text"] { width: 100%; }
+.rps-opt { margin: 0 0 var(--rp-space-2); border: var(--rp-line); border-radius: var(--rp-radius); }
+.rps-opt > summary { min-height: var(--rp-control-h-touch); display: flex; align-items: center; padding: 0 var(--rp-space-3); cursor: pointer; }
+.rps-opt > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.rps-opt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 var(--rp-space-4); padding: 0 var(--rp-space-3); }
+.rps-opt-grid p { margin: var(--rp-space-2) 0; }
+.rps-opt-delete { color: var(--rp-danger, #b32d2e); }
+.rps-opt [data-rps-option-image-choose], .rps-gallery-actions .button, .rps-gallery > .button { min-width: var(--rp-control-h-touch); min-height: var(--rp-control-h-touch); }

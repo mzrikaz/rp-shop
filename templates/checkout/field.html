@@ -1,0 +1,4 @@
+{# One checkout text field. Needs `f` (lib/checkout-view.js fieldData): key, id, name, type, label, value, max,
+   autocomplete, required, invalid, note. The error message has id rps-error. #}
+<p class="rps-field rps-field-{{ f.key }}"><label for="{{ f.id }}">{{ __(f.label) }}{% if f.required %} <span class="rps-req" aria-hidden="true">*</span>{% endif %}</label><input id="{{ f.id }}" name="{{ f.name }}" type="{{ f.type }}" value="{{ f.value }}" maxlength="{{ f.max }}" autocomplete="{{ f.autocomplete }}"{% if f.required %} required aria-required="true"{% endif %}{% if f.invalid %} aria-invalid="true"{% endif %}{% if f.note or f.invalid %} aria-describedby="{% if f.note %}{{ f.id }}-note{% endif %}{% if f.note and f.invalid %} {% endif %}{% if f.invalid %}rps-error{% endif %}"{% endif %}></p>
+{%- if f.note %}<p class="rps-note" id="{{ f.id }}-note">{{ f.note }}</p>{% endif %}

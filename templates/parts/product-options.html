@@ -1,0 +1,30 @@
+{# Buy form of a product with options (lib/variation-page.js `shop.options`). One dropdown per option name
+   (attribute_<key>, WooCommerce's names). Without JavaScript the server picks the matching option from the
+   dropdowns; assets/variations.js updates price, photo, stock and the hidden variation_id, greys out choices
+   with no option in stock, and keeps the button off until every choice is made. Keep the names and data-rps-*. #}
+{% set o = shop.options %}
+{% if shop.buy_mode == "cart" %}
+<form class="rps-buy rps-buy-options" method="post" action="{{ shop.cart_action }}" data-rps-options>
+  <input type="hidden" name="rps_action" value="add"><input type="hidden" name="product_id" value="{{ post.data.product_id }}"><input type="hidden" name="rps_back" value="{{ shop.back }}">
+{% else %}
+<form class="rps-buy rps-buy-options" method="get" action="{{ post.data.checkout_url }}" data-rps-options>
+  <input type="hidden" name="add-to-cart" value="{{ post.data.product_id }}">
+{% endif %}
+  {# Left empty here: without JavaScript a stale id would beat the dropdowns. The script fills it. #}
+  <input type="hidden" name="variation_id" value="" data-rps-variation-id>
+  {% for a in o.attributes %}
+  <p class="rps-field rps-option">
+    <label for="{{ a.id }}">{{ a.name }}</label>
+    <select id="{{ a.id }}" name="attribute_{{ a.key }}" data-rps-attr="{{ a.key }}" required aria-describedby="rps-option-status">
+      <option value="">{{ __("Choose an option") }}</option>
+      {% for v in a.options %}<option value="{{ v.value }}"{% if v.selected %} selected{% endif %}{% if not v.available %} disabled{% endif %} data-rps-label="{{ v.label }}">{{ v.label }}{% if not v.available %} ({{ __("Out of stock") }}){% endif %}</option>{% endfor %}
+    </select>
+  </p>
+  {% endfor %}
+  <p class="rps-option-status" id="rps-option-status" aria-live="polite" aria-atomic="true" data-rps-option-status data-text-choose="{{ __("Choose an option to see its price.") }}" data-text-out="{{ __("Out of stock") }}" data-text-in="{{ __("In stock") }}" data-text-none="{{ __("This combination is not available.") }}" data-text-was="{{ __("Was") }}" data-text-now="{{ __("Now") }}"></p>
+  <p class="rps-option-sku" hidden data-rps-option-sku>{{ __("SKU:") }} <span></span></p>
+  <label for="rps-buy-qty">{{ __("Quantity") }}</label>
+  <select id="rps-buy-qty" name="quantity" data-rps-qty>{% for i in range(1, (o.selected.max_qty if o.selected else 10) + 1) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select>
+  <button type="submit" class="rps-button" data-rps-buy>{% if shop.buy_mode == "cart" %}{{ __("Add to cart") }}{% else %}{{ __("Buy now") }}{% endif %}</button>
+</form>
+<script type="application/json" id="rps-options-data">{{ o.data|tojson }}</script>

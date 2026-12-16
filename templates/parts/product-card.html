@@ -1,0 +1,31 @@
+{# One product card. Needs `p` (a card from lib/catalog-query.js) and optional `card_h` (heading level, default 2). #}
+{% set h = card_h|default(2) %}
+<li class="rps-card">
+  <a class="rps-card-link" href="{{ p.url }}">
+    <span class="rps-card-media">
+      {% if p.image %}
+      <img class="rps-card-img" src="{{ p.image.src }}"{% if p.image.srcset %} srcset="{{ p.image.srcset }}" sizes="(min-width: 960px) 25vw, (min-width: 600px) 33vw, 50vw"{% endif %} alt=""{% if p.image.width %} width="{{ p.image.width }}" height="{{ p.image.height }}"{% endif %} loading="lazy" decoding="async">
+      {% endif %}
+      {% if p.on_sale %}<span class="rps-badge">{{ __("Sale") }}</span>{% endif %}
+    </span>
+    <h{{ h }} class="rps-card-title">{{ p.title }}</h{{ h }}>
+  </a>
+  {% if p.rating %}
+  <p class="rps-card-rating">{% set stars_percent = p.rating.percent %}{% set stars_label = __("Rated %s out of 5", p.rating.average) %}{% include "plugins/rp-shop/templates/parts/stars.html" %} <span class="rps-card-rating-count">({{ p.rating.count }}<span class="rps-visually-hidden"> {% if p.rating.count == 1 %}{{ __("review") }}{% else %}{{ __("reviews") }}{% endif %}</span>)</span></p>
+  {% endif %}
+  {% if p.price %}
+  <p class="rps-card-price">{% if p.price_from %}{{ __("From %s", p.price) }}{% elif p.regular_price %}<del><span class="rps-visually-hidden">{{ __("Was") }} </span>{{ p.regular_price }}</del> <ins><span class="rps-visually-hidden">{{ __("Now") }} </span>{{ p.price }}</ins>{% else %}{{ p.price }}{% endif %}</p>
+  {% endif %}
+  {% if p.options and p.in_stock %}
+  <a class="rps-button rps-card-buy" href="{{ p.url }}">{{ __("Select options") }}<span class="rps-visually-hidden">: {{ p.title }}</span></a>
+  {% elif p.buy_url and shop and shop.buy_mode == "cart" %}
+  <form class="rps-card-form" method="post" action="{{ shop.cart_action }}">
+    <input type="hidden" name="rps_action" value="add"><input type="hidden" name="product_id" value="{{ p.id }}"><input type="hidden" name="quantity" value="1"><input type="hidden" name="rps_back" value="{{ shop.back }}">
+    <button type="submit" class="rps-button rps-card-buy">{{ __("Add to cart") }}<span class="rps-visually-hidden">: {{ p.title }}</span></button>
+  </form>
+  {% elif p.buy_url %}
+  <a class="rps-button rps-card-buy" href="{{ p.buy_url }}" rel="nofollow">{{ __("Buy now") }}<span class="rps-visually-hidden">: {{ p.title }}</span></a>
+  {% elif not p.in_stock %}
+  <p class="rps-stock-out">{{ __("Out of stock") }}</p>
+  {% endif %}
+</li>

@@ -1,0 +1,27 @@
+{# My account ([woocommerce_my_account], lib/account/index.js). state: "signed_out", "confirm" (email link waiting
+   for its Confirm button) or "signed_in" with `view`: orders, order, addresses, card, account or error.
+   Themes override this file or any account/*.html part (templates/plugins/rp-shop/account/...). Every form posts
+   to `action` with _wpnonce and rps_action: keep those names. notice.text is built by the server and may hold the
+   customer's email: printed as plain text, never through __(). #}
+<div class="rps-wrap rps-account{% if state == "signed_in" %} rps-account-signed-in{% endif %}">
+{% if notice %}<div class="rps-notice rps-notice-{{ notice.kind }}" id="rps-account-notice" role="{% if notice.kind == "error" %}alert{% else %}status{% endif %}">{{ notice.text }}</div>{% endif %}
+{% if state == "signed_out" %}
+{% include "plugins/rp-shop/templates/account/signin.html" %}
+{% elif state == "confirm" %}
+<section class="rps-section rps-confirm"><h2>{% if confirm.purpose == "change" %}{{ __("Confirm your new email address") }}{% else %}{{ __("Confirm your email address") }}{% endif %}</h2>
+<p>{{ confirm.email }}</p><form method="post" action="{{ action }}"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="confirm"><input type="hidden" name="rps_confirm" value="{{ confirm.raw }}"><button type="submit" class="rps-button">{{ __("Confirm") }}</button></form></section>
+{% else %}
+<nav class="rps-account-nav" aria-label="{{ __("My account") }}"><ul>
+{% for t in nav.items %}<li><a href="{{ t.url }}"{% if t.current %} aria-current="page"{% endif %}>{{ __(t.label) }}</a></li>{% endfor %}
+<li><a href="{{ nav.sign_out_url }}">{{ __("Sign out") }}</a></li>
+</ul></nav>
+<div class="rps-account-main">
+{% if view == "order" %}{% include "plugins/rp-shop/templates/account/order.html" %}
+{% elif view == "addresses" %}{% include "plugins/rp-shop/templates/account/addresses.html" %}
+{% elif view == "card" %}{% include "plugins/rp-shop/templates/account/card.html" %}
+{% elif view == "account" %}{% include "plugins/rp-shop/templates/account/details.html" %}
+{% elif view == "error" %}<p class="rps-notice rps-notice-error" role="alert">{{ __("This part of your account could not be loaded. Please try again later.") }}</p>
+{% else %}{% include "plugins/rp-shop/templates/account/orders.html" %}{% endif %}
+</div>
+{% endif %}
+</div>

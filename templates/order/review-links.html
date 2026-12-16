@@ -1,0 +1,6 @@
+{# "Review your products" on a completed order (lib/reviews.js links). Needs `review_links` [{name, url, done}]. #}
+{% if review_links %}
+<section class="rps-review-links" aria-labelledby="rps-review-links-title"><h3 id="rps-review-links-title">{{ __("Review your products") }}</h3><ul>
+{% for l in review_links %}<li><span class="rps-review-links-name">{{ l.name }}</span> {% if l.done %}<span class="rps-review-links-done">{{ __("Reviewed, thank you") }}</span>{% else %}<a class="rps-button rps-button-small rps-button-secondary" href="{{ l.url }}" rel="nofollow">{{ __("Write a review") }}<span class="rps-visually-hidden">: {{ l.name }}</span></a>{% endif %}</li>{% endfor %}
+</ul></section>
+{% endif %}

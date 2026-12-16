@@ -1,0 +1,98 @@
+/* The core sign-in / sign-out / lost-password screens in the store's look (loaded only there, where: 'login').
+   Colours match the golden-pearl theme tokens; no outside font requests (Montserrat only if installed locally).
+   Selectors are the WordPress-compatible login markup; unknown ones simply don't apply. */
+body.login {
+  background: #f7f6f6;
+  color: #363636;
+  font-family: Montserrat, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+}
+.login #login { width: min(100% - 32px, 400px); padding-top: 8vh; }
+.login h1 a {
+  background-image: url("/rp-content/uploads/2022/06/golden-pearl-beauty-cream.webp");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 220px;
+  height: 124px;
+  margin-bottom: 24px;
+  /* The logo image has its own light grey backdrop: rounded so it reads as a badge. */
+  border-radius: 12px;
+}
+/* The core draws its own mark inside or around the logo link (image, svg or pseudo-element): hidden, so only
+   the store logo shows. */
+.login h1 { background-image: none; }
+.login h1::before, .login h1::after, .login h1 a::before, .login h1 a::after { content: none; display: none; }
+/* The core mark is an <img> (its alt is the link's name): hidden visually only, so screen readers keep the name. */
+body.login #login h1 a { position: relative; overflow: hidden; }
+body.login #login h1 a > img, body.login #login h1 a > svg {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.login form {
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgb(0 0 0 / 0.07);
+  padding: 32px 24px;
+  margin-top: 16px;
+}
+.login label { font-size: 14px; font-weight: 600; color: #000; }
+.login input[type="text"], .login input[type="email"], .login input[type="password"] {
+  min-height: 44px;
+  font-size: 16px;
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.login input[type="text"]:focus, .login input[type="email"]:focus, .login input[type="password"]:focus {
+  border-color: #1a5fb4;
+  box-shadow: 0 0 0 2px #1a5fb4;
+  outline: 2px solid transparent;
+}
+.login .button-primary, .login .button.button-primary {
+  min-height: 44px;
+  padding: 0 24px;
+  /* 19px bold = large text: white on the brand red (4.3:1) and its hover (3.5:1) pass WCAG AA at this size. */
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  background: #f10f29;
+  border: 0;
+  border-radius: 30px;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background-color 150ms ease-out;
+}
+.login .button-primary:hover, .login .button.button-primary:hover { background: #ff422c; color: #fff; }
+.login .button-primary:focus, .login .button-primary:active, .login .button.button-primary:focus, .login .button.button-primary:active {
+  background: #f10f29; border-color: transparent; color: #fff; box-shadow: none;
+}
+.login .button-primary:active { transform: translateY(1px); }
+.login .button-primary:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; box-shadow: none; }
+.login .button-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+/* Password show/hide: same size as the field. */
+.login .button.wp-hide-pw { min-height: 44px; min-width: 44px; color: #363636; }
+.login .wp-pwd input[type="password"], .login .wp-pwd input[type="text"] { padding-inline-end: 48px; }
+.login .button.wp-hide-pw:focus-visible { outline: 3px solid #1a5fb4; box-shadow: none; }
+/* Messages, including "Do you really want to log out?" */
+.login .message, .login .notice, .login .success, .login #login_error {
+  border-radius: 8px;
+  border-inline-start: 4px solid #f10f29;
+  box-shadow: 0 0 15px rgb(0 0 0 / 0.07);
+  padding: 16px;
+}
+.login .message, .login .notice { border-inline-start-color: #54595f; }
+.login .success { border-inline-start-color: #1e7e34; }
+.login #login_error { border-inline-start-color: #b3261e; }
+.login .message a, .login .notice a, .login #login_error a { color: #9f0c07; font-weight: 600; }
+.login #nav, .login #backtoblog { padding-inline: 0; text-align: center; }
+.login #nav a, .login #backtoblog a, .login .privacy-policy-page-link a {
+  display: inline-block;
+  padding-block: 12px;
+  color: #363636;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.login #nav a:hover, .login #backtoblog a:hover { color: #9f0c07; }
+.login a:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .login .button-primary { transition: none; } }

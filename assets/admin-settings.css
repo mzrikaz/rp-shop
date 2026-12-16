@@ -1,0 +1,32 @@
+/* Shop › Settings. Admin design system tokens only; phone first. */
+.rps-settings .nav-tab-wrapper { margin-bottom: var(--rp-space-4); }
+.rps-settings select[multiple] { min-width: 0; width: 100%; max-width: 320px; }
+.rps-settings .rps-inline-form { display: inline; margin: 0; }
+.rps-settings .form-table fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rps-settings .rps-actions { display: flex; flex-wrap: wrap; gap: var(--rp-space-2); align-items: center; }
+.rps-settings .rps-actions .button,
+.rps-settings .rps-media .button { min-height: var(--rp-control-h-touch); }
+.rps-settings .rps-actions .button:disabled { cursor: not-allowed; }
+.rps-settings .rps-gateways .description { margin: var(--rp-space-1) 0 0; }
+.rps-settings .rps-gateways td, .rps-settings .rps-zones td { overflow-wrap: anywhere; }
+/* Shipping: one block per method */
+.rps-settings .rps-method { border-top: var(--rp-line); padding-top: var(--rp-space-3); margin-top: var(--rp-space-4); }
+.rps-settings .rps-method h3 { margin: 0; }
+.rps-settings .rps-method .button-link-delete { min-height: var(--rp-control-h-touch); }
+.rps-settings .rps-delete-method { display: flex; flex-wrap: wrap; gap: var(--rp-space-2); align-items: center; }
+.rps-settings .rps-delete-method label { display: inline-flex; gap: var(--rp-space-2); align-items: center; min-height: var(--rp-control-h-touch); }
+.rps-settings .rps-media { display: flex; flex-direction: column; align-items: flex-start; gap: var(--rp-space-2); }
+.rps-settings .rps-media-preview { display: block; max-width: 100%; width: 240px; height: auto; max-height: 96px; object-fit: contain; border: var(--rp-line); border-radius: var(--rp-radius); background: var(--rp-surface); padding: var(--rp-space-1); }
+.rps-settings .rps-media-preview[hidden],
+.rps-settings .rps-media-buttons[hidden],
+.rps-settings .rps-media .button[hidden] { display: none; }
+.rps-settings .rps-media-buttons { display: flex; flex-wrap: wrap; gap: var(--rp-space-2); }
+/* Emails tab */
+.rps-settings .rps-settings-form > p > .button,
+.rps-settings .rps-settings-form td > .button { min-height: var(--rp-control-h-touch); }
+.rps-settings .rps-placeholders { margin: 0 0 var(--rp-space-4); padding-inline-start: var(--rp-space-5); }
+.rps-settings .rps-placeholders li { margin-block: var(--rp-space-1); overflow-wrap: anywhere; }
+@media (max-width: 782px) {
+  .rps-settings .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: var(--rp-space-1); }
+  .rps-settings .nav-tab { min-height: var(--rp-control-h-touch); display: inline-flex; align-items: center; }
+}

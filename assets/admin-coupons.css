@@ -1,0 +1,14 @@
+/* Shop › Coupons › Add / Edit: product rules table. Admin design system tokens only; phone first. */
+.rps-settings .rps-prod-box { max-height: 360px; overflow: auto; max-width: min(100%, 560px); border: var(--rp-line); border-radius: var(--rp-radius); }
+.rps-settings .rps-prod-box:focus-visible { outline: 2px solid var(--rp-focus); outline-offset: 2px; }
+.rps-settings .rps-prod-table { border: 0; margin: 0; }
+.rps-settings .rps-prod-table thead th { position: sticky; top: 0; background: var(--rp-surface-2); z-index: 1; }
+.rps-settings .rps-prod-table td { vertical-align: middle; overflow-wrap: anywhere; }
+.rps-settings .rps-prod-table td:last-child { width: 1%; }
+.rps-settings .rps-prod-table select { min-height: var(--rp-control-h-touch); }
+.rps-settings .rps-prod-table tr[hidden],
+.rps-settings .rps-prod-find[hidden],
+.rps-settings .rps-prod-none[hidden] { display: none; }
+.rps-settings .rps-prod-find input { min-height: var(--rp-control-h-touch); }
+.rps-settings .rps-prod-none { padding: var(--rp-space-3); margin: 0; }
+.rps-settings .rps-prod-count { margin: var(--rp-space-2) 0; }

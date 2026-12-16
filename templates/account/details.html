@@ -1,0 +1,16 @@
+{# Account details. Needs `details` {first_name, last_name, email, verified, pending_email, is_customer, password_url}.
+   Staff accounts change their email in the admin profile screen. #}
+<h2>{{ __("Account details") }}</h2>
+<form method="post" action="{{ action }}" class="rps-account-form"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="names">
+<div class="rps-row"><p class="rps-field"><label for="rps-acc-first">{{ __("First name") }}</label><input id="rps-acc-first" name="first_name" type="text" maxlength="80" autocomplete="given-name" value="{{ details.first_name }}"></p>
+<p class="rps-field"><label for="rps-acc-last">{{ __("Last name") }}</label><input id="rps-acc-last" name="last_name" type="text" maxlength="80" autocomplete="family-name" value="{{ details.last_name }}"></p></div>
+<p><button type="submit" class="rps-button">{{ __("Save name") }}</button></p></form>
+<h3>{{ __("Email address") }}</h3>
+<div class="rps-email-status">{{ details.email }} · {% if details.verified %}{{ __("Confirmed.") }}{% else %}{{ __("Not confirmed. This is optional: confirming adds the orders you placed as a guest with this email.") }} <form method="post" action="{{ action }}" class="rps-inline-form"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="resend"><button type="submit" class="rps-link-button">{{ __("Send the confirmation email again") }}</button></form>{% endif %}</div>
+{% if details.is_customer %}
+<form method="post" action="{{ action }}" class="rps-account-form"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="email">
+<p class="rps-field"><label for="rps-acc-email">{{ __("New email address") }}</label><input id="rps-acc-email" name="email" type="email" maxlength="190" autocomplete="email" required aria-describedby="rps-acc-email-help"><small id="rps-acc-email-help">{{ __("We send a link to the new address. The change happens when you open it.") }}</small></p>
+{% if details.pending_email %}<p class="rps-help">{{ __("Waiting for confirmation: %s", details.pending_email) }}</p>{% endif %}
+<p><button type="submit" class="rps-button rps-button-secondary">{{ __("Change email") }}</button></p></form>
+{% else %}<p class="rps-help">{{ __("Staff accounts change their email in the admin profile screen.") }}</p>{% endif %}
+<h3>{{ __("Password") }}</h3><p><a href="{{ details.password_url }}">{{ __("Change your password") }}</a> {{ __("(we email you a secure link)") }}</p>

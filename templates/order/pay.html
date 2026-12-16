@@ -1,0 +1,13 @@
+{# Pay for an order (lib/order-views.js pay()). state: "ok", "paid" (no payment needed), "not_found" or "busy".
+   gateway_form is the payment gateway plugin's own form (HTML it built and escaped); keep |safe on it. #}
+<div class="rps-wrap">
+{% if state == "busy" %}<div class="rps-notice" role="alert">{{ __("Too many attempts. Please wait a few minutes and reload this page.") }}</div>
+{% elif state == "not_found" %}<div class="rps-notice" role="alert">{{ __("We could not find that order. Please check the link in your email, or contact us.") }}</div>
+{% elif state == "paid" %}<div class="rps-notice">{{ __("This order no longer needs payment.") }} <a href="{{ received_url }}">{{ __("View the order") }}</a></div>
+{% else %}
+<div class="rps-pay"><h3>{{ __("Pay for your order") }}</h3>
+{% include "plugins/rp-shop/templates/order/overview.html" %}
+{% if gateway_form %}{{ gateway_form|safe }}{% else %}<div class="rps-error" role="alert">{{ __("This payment method is not available right now. Please contact us.") }}</div>{% endif %}
+</div>
+{% endif %}
+</div>

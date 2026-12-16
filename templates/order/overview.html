@@ -1,0 +1,3 @@
+{# Order number, total, payment method and the products. Needs `order` {id, total, payment_method, items [{name, qty}]}. #}
+<ul class="rps-order-overview"><li>{{ __("Order number:") }} <strong>{{ order.id }}</strong></li><li>{{ __("Total:") }} <strong>{{ order.total }}</strong></li><li>{{ __("Payment method:") }} <strong>{{ order.payment_method }}</strong></li></ul>
+<ul class="rps-order-items">{% for l in order.items %}<li>{{ l.name }} × {{ l.qty }}</li>{% endfor %}</ul>

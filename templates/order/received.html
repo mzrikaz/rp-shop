@@ -1,0 +1,15 @@
+{# Order received (thank you) page, lib/order-views.js received(). state: "ok", "not_found" or "busy".
+   wrap "thanks": on the owner's own thank-you page ([rp_shop_order_details]). #}
+<div class="rps-wrap{% if wrap == "thanks" %} rps-thanks{% endif %}">
+{% if state == "busy" %}<div class="rps-notice" role="alert">{{ __("Too many attempts. Please wait a few minutes and reload this page.") }}</div>
+{% elif state != "ok" %}<div class="rps-notice" role="alert">{{ __("We could not find that order. Please check the link in your email, or contact us.") }}</div>
+{% else %}
+<div class="rps-received">
+<p class="rps-received-message"{% if failed %} role="alert"{% endif %}>{{ __(message) }}</p>
+{% if reason %}<p class="rps-received-reason">{{ reason }}</p>{% endif %}
+{% include "plugins/rp-shop/templates/order/overview.html" %}
+{% if retry %}<p class="rps-received-actions"><a class="rps-button" href="{{ retry.pay_url }}">{{ __("Try again") }}</a><a class="rps-button rps-button-secondary" href="{{ retry.home_url }}">{{ __("Return to shop") }}</a></p>{% endif %}
+{% include "plugins/rp-shop/templates/order/review-links.html" %}
+</div>
+{% endif %}
+</div>

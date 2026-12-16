@@ -1,0 +1,79 @@
+{% extends layout %}
+{# RP Shop product page. Themes override it with templates/single-product.html. Buying goes to the checkout (GET, no state change).
+   Password-protected products show only the title and the password form, as WooCommerce. #}
+{% block main %}
+{% if post.password_required %}
+<article class="rps-product-page rps-product-locked">
+  <h1 class="rps-product-title">{{ post.title|safe }}</h1>
+  {% include "plugins/rp-shop/templates/parts/protected-form.html" %}
+</article>
+{% else %}
+<article class="rps-product-page">
+  <div class="rps-product-media"{% if shop and shop.gallery %} data-rps-gallery{% endif %}>
+    {% if shop and shop.gallery %}
+    {% set g0 = shop.gallery[0] %}
+    <img class="rps-gallery-main" data-rps-main-image src="{{ g0.url }}"{% if g0.srcset %} srcset="{{ g0.srcset }}" sizes="(min-width: 768px) 50vw, 100vw"{% endif %} alt="{{ g0.alt }}"{% if g0.width %} width="{{ g0.width }}" height="{{ g0.height }}"{% endif %} fetchpriority="high">
+    <ul class="rps-gallery-thumbs" aria-label="{{ __("Product images") }}">
+      {% for g in shop.gallery %}
+      <li><a href="{{ g.full }}" data-rps-src="{{ g.url }}" data-rps-srcset="{{ g.srcset }}" data-rps-alt="{{ g.alt }}" data-rps-w="{{ g.width }}" data-rps-h="{{ g.height }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ g.thumb }}" alt="{{ __("Image %s", loop.index) }}: {{ g.alt }}" width="100" height="100" loading="lazy" decoding="async"></a></li>
+      {% endfor %}
+    </ul>
+    {% elif post.featured_image %}
+    <img data-rps-main-image src="{{ post.featured_image.url }}"{% if post.featured_image.srcset %} srcset="{{ post.featured_image.srcset }}" sizes="(min-width: 768px) 50vw, 100vw"{% endif %} alt="{{ post.featured_image.alt or post.title|striptags }}" width="{{ post.featured_image.width }}" height="{{ post.featured_image.height }}" fetchpriority="high">
+    {% endif %}
+  </div>
+  <div class="rps-product-summary">
+    <h1 class="rps-product-title">{{ post.title|safe }}</h1>
+    {% include "plugins/rp-shop/templates/parts/cart-notice.html" %}
+    {% if post.data and (post.data.price or post.data.variable) %}
+    <p class="rps-product-price" data-rps-price{% if post.data.variable %} data-rps-from="{% if post.data.price_from %}{{ __("From %s", post.data.price) }}{% else %}{{ post.data.price }}{% endif %}"{% endif %}>{% if shop and shop.options and shop.options.selected %}{% if shop.options.selected.regular %}<del><span class="rps-visually-hidden">{{ __("Was") }} </span>{{ shop.options.selected.regular }}</del> <ins><span class="rps-visually-hidden">{{ __("Now") }} </span>{{ shop.options.selected.price }}</ins>{% else %}{{ shop.options.selected.price }}{% endif %}{% elif post.data.price_from %}{{ __("From %s", post.data.price) }}{% elif post.data.regular_price %}<del><span class="rps-visually-hidden">{{ __("Was") }} </span>{{ post.data.regular_price }}</del> <ins><span class="rps-visually-hidden">{{ __("Now") }} </span>{{ post.data.price }}</ins>{% else %}{{ post.data.price }}{% endif %}</p>
+    {% endif %}
+    {% if shop and shop.reviews and shop.reviews.count %}
+    <p class="rps-product-rating">
+      {% set stars_percent = shop.reviews.percent %}{% set stars_label = __("Rated %s out of 5", shop.reviews.average) %}
+      {% include "plugins/rp-shop/templates/parts/stars.html" %}
+      <a href="#rps-reviews">{% if shop.reviews.count == 1 %}{{ __("1 review") }}{% else %}{{ __("%s reviews", shop.reviews.count) }}{% endif %}</a>
+    </p>
+    {% endif %}
+    {# Short description; skipped when it is only the start of the description (the core's automatic excerpt). #}
+    {% set short_text = (post.excerpt or "")|striptags|trim %}
+    {% if short_text and not (short_text[:40] in (post.content or "")|striptags) %}<div class="rps-product-short">{{ post.excerpt|safe }}</div>{% endif %}
+    {% if post.data and post.data.variable and shop and shop.options %}
+      {% include "plugins/rp-shop/templates/parts/product-options.html" %}
+    {% elif post.data and post.data.variable %}
+      <p class="rps-stock-out">{{ __("Out of stock") }}</p>
+    {% elif post.data and post.data.price %}
+      {% if post.data.in_stock %}
+      {% if shop and shop.buy_mode == "cart" %}
+      <form class="rps-buy" method="post" action="{{ shop.cart_action }}">
+        <input type="hidden" name="rps_action" value="add"><input type="hidden" name="product_id" value="{{ post.data.product_id }}"><input type="hidden" name="rps_back" value="{{ shop.back }}">
+      {% else %}
+      <form class="rps-buy" method="get" action="{{ post.data.checkout_url }}">
+        <input type="hidden" name="add-to-cart" value="{{ post.data.product_id }}">
+      {% endif %}
+        {% if post.data.max_qty > 1 %}
+        <label for="rps-buy-qty">{{ __("Quantity") }}</label>
+        <select id="rps-buy-qty" name="quantity">{% for i in range(1, post.data.max_qty + 1) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select>
+        {% else %}<input type="hidden" name="quantity" value="1">{% endif %}
+        <button type="submit" class="rps-button">{% if shop and shop.buy_mode == "cart" %}{{ __("Add to cart") }}{% else %}{{ __("Buy now") }}{% endif %}</button>
+      </form>
+      {% else %}
+      <p class="rps-stock-out">{{ __("Out of stock") }}</p>
+      {% endif %}
+    {% endif %}
+    {% if post.data and post.data.sku %}<p class="rps-product-sku">{{ __("SKU:") }} {{ post.data.sku }}</p>{% endif %}
+  </div>
+  {% if post.content %}<div class="rps-product-description entry-content">{{ post.content|safe }}</div>{% endif %}
+  {% if shop and shop.reviews %}{% include "plugins/rp-shop/templates/parts/reviews.html" %}{% endif %}
+  {% if shop and shop.related %}
+  <section class="rps-related" aria-labelledby="rps-related-title">
+    <h2 id="rps-related-title">{{ __("Related products") }}</h2>
+    <ul class="rps-grid" style="--rps-cols: 4">
+      {% set card_h = 3 %}
+      {% for p in shop.related %}{% include "plugins/rp-shop/templates/parts/product-card.html" %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endif %}
+{% endblock %}

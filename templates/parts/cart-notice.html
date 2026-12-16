@@ -1,0 +1,6 @@
+{# Cart mode: "added" message after Add to cart, or why it was not added. Needs `shop` (lib/catalog.js buying()). #}
+{% if shop and shop.added %}
+<div class="rps-notice rps-notice-success" role="status">{{ __("The product was added to your cart.") }} <a href="{{ shop.cart_url }}">{{ __("View cart") }}</a></div>
+{% elif shop and shop.cart_error %}
+<div class="rps-notice rps-notice-error" role="alert">{{ __(shop.cart_error) }}</div>
+{% endif %}

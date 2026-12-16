@@ -1,0 +1,9 @@
+/* Shop › Customers. Admin design tokens only. */
+.rps-customer-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rp-space-3); margin-block: var(--rp-space-4); }
+.rps-customer-tools p { margin: 0; display: flex; flex-direction: column; gap: var(--rp-space-1); }
+.rps-customers .column-primary { overflow-wrap: anywhere; }
+.rps-customer-email { color: var(--rp-text-muted); }
+@media (max-width: 782px) {
+  .rps-customer-tools p { flex: 1 1 12rem; }
+  .rps-customer-tools input, .rps-customer-tools select { inline-size: 100%; }
+}

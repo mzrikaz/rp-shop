@@ -1,0 +1,26 @@
+{# Customer information: sign-in link, email, phone, and the account box (Shop › Settings › Accounts).
+   account.required: always created (hidden rps_create_account); else a checkbox, and checkout.js makes the
+   fields in [data-rps-account-fields] required when it is ticked. The password is never refilled. #}
+<section class="rps-section rps-contact">
+<h3>{{ __("Customer information") }}</h3>
+{% if login_url %}<p class="rps-login-hint">{{ __("Returning customer?") }} <a href="{{ login_url }}">{{ __("Sign in") }}</a></p>{% endif %}
+{% set f = fields.email %}{% include "plugins/rp-shop/templates/checkout/field.html" %}
+{% set f = fields.phone %}{% include "plugins/rp-shop/templates/checkout/field.html" %}
+{% if account %}
+<div class="rps-account">
+{% if account.required %}
+<input type="hidden" name="rps_create_account" value="1"><p>{{ __("An account is created for you with this email, to see your orders.") }}</p>
+{% else %}
+<p class="rps-check"><input type="checkbox" id="rps-create-account" name="rps_create_account" value="1"{% if account.checked %} checked{% endif %}> <label for="rps-create-account">{{ __("Create an account to see your orders and save your details") }}</label></p>
+{% endif %}
+{% if account.fields %}
+{% if not account.required %}<div data-rps-account-fields>{% endif %}
+{% for a in account.fields %}
+<p class="rps-field"><label for="{{ a.id }}">{{ __(a.label) }}{% if account.required %} <span class="rps-req" aria-hidden="true">*</span>{% else %} <span class="rps-sub-label">{{ __("(needed for an account)") }}</span>{% endif %}</label><input id="{{ a.id }}" name="{{ a.name }}" type="{{ a.type }}"{% if a.min %} minlength="{{ a.min }}"{% endif %} maxlength="{{ a.max }}" autocomplete="{{ a.autocomplete }}"{% if a.value %} value="{{ a.value }}"{% endif %}{% if account.required %} required aria-required="true"{% endif %}{% if a.invalid %} aria-invalid="true"{% endif %}{% if a.help or a.invalid %} aria-describedby="{% if a.help %}{{ a.id }}-help{% endif %}{% if a.help and a.invalid %} {% endif %}{% if a.invalid %}rps-error{% endif %}"{% endif %}>{% if a.help %}<small id="{{ a.id }}-help">{{ __(a.help) }}</small>{% endif %}</p>
+{% endfor %}
+{% if not account.required %}</div>{% endif %}
+{% endif %}
+{% if not account.ask_password %}<small>{{ __("We email you a link to set your password.") }}</small>{% endif %}
+</div>
+{% endif %}
+</section>

@@ -1,0 +1,25 @@
+/* Shop › Reports. Admin design tokens only. */
+.rps-report-range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rp-space-3); margin-block: var(--rp-space-4); }
+.rps-report-range p { margin: 0; display: flex; flex-direction: column; gap: var(--rp-space-1); }
+.rps-report-range .description { flex-basis: 100%; }
+.rps-report-shown { color: var(--rp-text-muted); }
+
+.rps-report-cards { list-style: none; margin: var(--rp-space-4) 0; padding: 0; display: grid; gap: var(--rp-space-3); grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); }
+.rps-report-card { margin: 0; padding: var(--rp-space-4); background: var(--rp-surface); border: var(--rp-line); border-radius: var(--rp-radius); display: flex; flex-direction: column; gap: var(--rp-space-1); }
+.rps-report-label { color: var(--rp-text-muted); font-size: var(--rp-text-sm); }
+.rps-report-value { color: var(--rp-text-strong); font-size: var(--rp-text-xl); line-height: var(--rp-leading-tight); font-weight: var(--rp-weight-bold); overflow-wrap: anywhere; }
+
+.rps-reports h2 { margin-block: var(--rp-space-6) var(--rp-space-3); }
+.rps-bar-cell { display: flex; align-items: center; gap: var(--rp-space-2); }
+.rps-bar-cell .rps-bar { display: block; block-size: var(--rp-space-2); inline-size: calc(var(--rps-w, 0) * 3%); flex: 0 0 auto; background: var(--rp-field-border); border-radius: var(--rp-radius); }
+.rps-bar-cell > span:last-child { flex: 1 1 auto; }
+/* 0..20 steps of 5%, drawn at 60% scale so the amount keeps room. */
+.rps-w1 { --rps-w: 1; } .rps-w2 { --rps-w: 2; } .rps-w3 { --rps-w: 3; } .rps-w4 { --rps-w: 4; } .rps-w5 { --rps-w: 5; }
+.rps-w6 { --rps-w: 6; } .rps-w7 { --rps-w: 7; } .rps-w8 { --rps-w: 8; } .rps-w9 { --rps-w: 9; } .rps-w10 { --rps-w: 10; }
+.rps-w11 { --rps-w: 11; } .rps-w12 { --rps-w: 12; } .rps-w13 { --rps-w: 13; } .rps-w14 { --rps-w: 14; } .rps-w15 { --rps-w: 15; }
+.rps-w16 { --rps-w: 16; } .rps-w17 { --rps-w: 17; } .rps-w18 { --rps-w: 18; } .rps-w19 { --rps-w: 19; } .rps-w20 { --rps-w: 20; }
+
+.rps-report-grid { display: grid; gap: 0 var(--rp-space-5); grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.rps-report-unpaid { margin: 0; padding-inline-start: var(--rp-space-5); }
+.rps-report-unpaid li { margin-block: var(--rp-space-2); }
+.rps-report-unpaid a { display: inline-block; min-block-size: var(--rp-control-h-touch); line-height: var(--rp-control-h-touch); }

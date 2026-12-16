@@ -1,0 +1,17 @@
+{# One of the customer's orders. Needs `order` {found, back_url, id, date, status, pay_url, rows [{label, value, cls}],
+   payment_method, billing [lines], shipping [lines]} and `review_links` (completed orders). #}
+{% if not order.found %}
+<p class="rps-notice" role="alert">{{ __("We could not find that order in your account.") }}</p><p><a href="{{ order.back_url }}">{{ __("Back to your orders") }}</a></p>
+{% else %}
+<p><a href="{{ order.back_url }}">{{ __("Back to your orders") }}</a></p>
+<h2>{{ __("Order #%s", order.id) }}</h2>
+<p>{{ __("Placed on %s. Status: %s.", order.date, __(order.status)) }}</p>
+{% if order.pay_url %}<p><a class="rps-button" href="{{ order.pay_url }}">{{ __("Pay for this order") }}</a></p>{% endif %}
+<table class="rps-summary-table"><tbody>{% for r in order.rows %}<tr{% if r.cls %} class="{{ r.cls }}"{% endif %}><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>{% endfor %}</tbody></table>
+<p>{{ __("Payment method: %s", order.payment_method) }}</p>
+<div class="rps-account-two">
+<section><h3>{{ __("Billing address") }}</h3><address>{% for line in order.billing %}{% if not loop.first %}<br>{% endif %}{{ line }}{% endfor %}</address></section>
+<section><h3>{{ __("Shipping address") }}</h3><address>{% for line in order.shipping %}{% if not loop.first %}<br>{% endif %}{{ line }}{% endfor %}</address></section>
+</div>
+{% include "plugins/rp-shop/templates/order/review-links.html" %}
+{% endif %}

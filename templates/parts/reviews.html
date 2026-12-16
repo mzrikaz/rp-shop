@@ -1,0 +1,69 @@
+{# Product reviews (lib/reviews.js forProduct): summary, approved reviews, and the form for a verified buyer
+   (shown only to a visitor holding a review ticket; that page is never cached). Needs `shop.reviews`. #}
+{% set rv = shop.reviews %}
+<section class="rps-reviews" id="rps-reviews" aria-labelledby="rps-reviews-title">
+  <h2 id="rps-reviews-title">{% if rv.count %}{{ __("Reviews (%s)", rv.count) }}{% else %}{{ __("Reviews") }}{% endif %}</h2>
+  {% if rv.thanks %}<div class="rps-notice rps-notice-success" role="status">{{ __("Thank you. Your review will appear here once we have checked it.") }}</div>{% endif %}
+  {% if rv.list %}
+  <p class="rps-reviews-summary">
+    {% set stars_percent = rv.percent %}{% set stars_label = __("Rated %s out of 5", rv.average) %}
+    {% include "plugins/rp-shop/templates/parts/stars.html" %}
+    <span>{{ __("%s out of 5", rv.average) }}</span>
+  </p>
+  <ol class="rps-review-list">
+    {% for r in rv.list %}
+    <li class="rps-review">
+      <p class="rps-review-meta">
+        {% set stars_percent = r.percent %}{% set stars_label = __("Rated %s out of 5", r.rating) %}
+        {% include "plugins/rp-shop/templates/parts/stars.html" %}
+        <strong class="rps-review-author">{{ r.author }}</strong>
+        <span class="rps-review-verified">{{ __("Verified buyer") }}</span>
+        <time datetime="{{ r.date_iso }}">{{ r.date }}</time>
+      </p>
+      <div class="rps-review-body">{% for para in r.paragraphs %}<p>{{ para }}</p>{% endfor %}</div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if rv.pagination %}
+  <nav class="rps-pages" aria-label="{{ __("More reviews") }}">
+    {% if rv.pagination.prev %}<a class="rps-button rps-button-small rps-button-secondary" href="{{ rv.pagination.prev }}">{{ __("Newer reviews") }}</a>{% endif %}
+    <span>{{ __("Page %s of %s", rv.pagination.current, rv.pagination.total) }}</span>
+    {% if rv.pagination.next %}<a class="rps-button rps-button-small rps-button-secondary" href="{{ rv.pagination.next }}">{{ __("Older reviews") }}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <p class="rps-reviews-empty">{{ __("There are no reviews yet.") }}</p>
+  {% endif %}
+
+  {% set f = rv.form %}
+  {% if f and f.state == "ok" %}
+  <form class="rps-review-form" id="rps-review-form" method="post" action="{{ f.action }}" novalidate>
+    <h3>{{ __("Write a review") }}</h3>
+    <p class="rps-help">{{ __("You bought this product, so you can review it. Your review appears after we have checked it. Fields marked * are required.") }}</p>
+    {% if f.error %}<div class="rps-error" role="alert" id="rps-review-error">{{ __(f.error) }}</div>{% endif %}
+    <input type="hidden" name="product_id" value="{{ f.product_id }}">
+    <fieldset class="rps-rating-input{% if f.field == "rating" %} rps-invalid{% endif %}">
+      <legend>{{ __("Your rating") }} <span class="rps-req">*</span></legend>
+      {# 1 to 5 in page and screen order; CSS colours the checked star and the ones before it. #}
+      <span class="rps-rating-stars">
+      {% for n in range(1, 6) %}
+      <input type="radio" id="rps-rating-{{ n }}" name="rating" value="{{ n }}" required{% if f.rating == n %} checked{% endif %}{% if f.field == "rating" %} aria-invalid="true" aria-describedby="rps-review-error"{% endif %}><label for="rps-rating-{{ n }}"><span class="rps-visually-hidden">{% if n == 1 %}{{ __("1 star") }}{% else %}{{ __("%s stars", n) }}{% endif %}</span></label>
+      {% endfor %}
+      </span>
+    </fieldset>
+    <p class="rps-field">
+      <label for="rps-review-text">{{ __("Your review") }} <span class="rps-req">*</span></label>
+      <textarea id="rps-review-text" name="rps_text" rows="6" minlength="{{ f.min }}" maxlength="{{ f.max }}" required{% if f.field == "rps_text" %} aria-invalid="true" aria-describedby="rps-review-error"{% endif %}>{{ f.text }}</textarea>
+    </p>
+    <p class="rps-field">
+      <label for="rps-review-name">{{ __("Name shown with your review") }} <span class="rps-req">*</span></label>
+      <input id="rps-review-name" name="rps_name" type="text" value="{{ f.name }}" maxlength="{{ f.max_name }}" autocomplete="nickname" required{% if f.field == "rps_name" %} aria-invalid="true" aria-describedby="rps-review-error"{% endif %}>
+    </p>
+    <button type="submit" class="rps-button">{{ __("Submit review") }}</button>
+  </form>
+  {% elif f and f.state == "done" %}
+  <div class="rps-notice" id="rps-review-form" role="status">{{ __("You have already reviewed this product from this order. Thank you.") }}</div>
+  {% else %}
+  <p class="rps-help">{{ __("Only customers who bought this product can review it, from the link on their completed order.") }}</p>
+  {% endif %}
+</section>

@@ -1,0 +1,25 @@
+{# Signed out: sign-in form (posts to the core's /rp-login) and, when Shop › Settings › Accounts allows it, the
+   sign-up form (posts to /rp-shop/account). Needs `signin` (lib/account/view-signin.js). #}
+<div class="rps-account-auth{% if signin.signup %} rps-account-two{% endif %}">
+<section class="rps-section rps-signin"><h2>{{ __("Sign in") }}</h2>
+<form method="post" action="{{ signin.login_action }}" class="rps-account-form">
+<p class="rps-help">{{ __("Fields marked * are required.") }}</p>
+{% for f in signin.fields %}{% include "plugins/rp-shop/templates/account/field.html" %}{% endfor %}
+<p class="rps-check"><input type="checkbox" id="rps-remember" name="rememberme" value="forever"> <label for="rps-remember">{{ __("Remember me") }}</label></p>
+<input type="hidden" name="redirect_to" value="{{ signin.redirect_to }}"><input type="hidden" name="testcookie" value="1">
+<p><button type="submit" class="rps-button">{{ __("Sign in") }}</button></p>
+<p><a href="{{ signin.lost_url }}">{{ __("Lost your password?") }}</a></p>
+</form></section>
+{% if signin.signup %}
+<section class="rps-section rps-signup"><h2>{{ __("Create an account") }}</h2>
+<form method="post" action="{{ action }}" class="rps-account-form">
+<p class="rps-help">{{ __("Fields marked * are required.") }}</p>
+<input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="register">
+<div class="rps-row">{% set f = signin.signup.first_name %}{% include "plugins/rp-shop/templates/account/field.html" %}{% set f = signin.signup.last_name %}{% include "plugins/rp-shop/templates/account/field.html" %}</div>
+{% if signin.signup.username %}{% set f = signin.signup.username %}{% include "plugins/rp-shop/templates/account/field.html" %}{% endif %}
+{% set f = signin.signup.email %}{% include "plugins/rp-shop/templates/account/field.html" %}
+{% if signin.signup.password %}{% set f = signin.signup.password %}{% include "plugins/rp-shop/templates/account/field.html" %}{% else %}<p class="rps-help">{{ __("We email you a link to set your password.") }}</p>{% endif %}
+<p><button type="submit" class="rps-button">{{ __("Create account") }}</button></p>
+</form></section>
+{% endif %}
+</div>

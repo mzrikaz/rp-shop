@@ -1,0 +1,38 @@
+{# Checkout form (lib/checkout-view.js context). layout "one-page" (/checkout/) or "two-step" (funnel pages).
+   Themes override it, or one part, with templates/plugins/rp-shop/checkout/<file>.html. assets/checkout.js needs:
+   form#rps-checkout with data-quote, #rps-error, #rps-summary, #rps-state-wrap, data-rps-panel / -goto / -next /
+   -total / -line, [data-rps-dec] [data-rps-inc], .rps-coupon-apply, [data-rps-account-fields] and every name="". #}
+<div class="rps-wrap{% if layout == "one-page" %} rps-wrap-wide{% endif %}">
+<form class="rps-checkout {% if layout == "one-page" %}rps-one-page{% else %}rps-two-step{% endif %}" id="rps-checkout" method="post" action="{{ action }}" novalidate data-quote="{{ quote_url }}">
+<input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_from" value="{{ from }}"><input type="hidden" name="rps_session" value="">
+{% if layout == "one-page" %}
+{% include "plugins/rp-shop/templates/checkout/error.html" %}
+<div class="rps-col rps-col-details">
+{% include "plugins/rp-shop/templates/checkout/contact.html" %}
+{% include "plugins/rp-shop/templates/checkout/address.html" %}
+{% include "plugins/rp-shop/templates/checkout/products.html" %}
+</div>
+<div class="rps-col rps-col-order">
+{% include "plugins/rp-shop/templates/checkout/order.html" %}
+{% include "plugins/rp-shop/templates/checkout/pay.html" %}
+</div>
+{% else %}
+{# aria-current on the step links is set by checkout.js: without JavaScript both steps are open. #}
+<nav class="rps-steps-nav" aria-label="{{ __("Checkout steps") }}"><ol class="rps-steps">
+<li><a class="rps-step" href="#rps-step-1" data-rps-goto="1"><span class="rps-step-num" aria-hidden="true">1</span><span class="rps-step-text"><span class="rps-step-title"><span class="rps-visually-hidden">{{ __("Step %s:", 1) }} </span>{{ __("Shipping") }}</span><span class="rps-step-sub">{{ __("Where to ship it?") }}</span></span></a></li>
+<li><a class="rps-step" href="#rps-step-2" data-rps-goto="2"><span class="rps-step-num" aria-hidden="true">2</span><span class="rps-step-text"><span class="rps-step-title"><span class="rps-visually-hidden">{{ __("Step %s:", 2) }} </span>{{ __("Payment") }}</span><span class="rps-step-sub">{{ __("Of your order") }}</span></span></a></li>
+</ol></nav>
+{% include "plugins/rp-shop/templates/checkout/error.html" %}
+<div class="rps-step-panel" id="rps-step-1" data-rps-panel="1">
+{% include "plugins/rp-shop/templates/checkout/contact.html" %}
+{% include "plugins/rp-shop/templates/checkout/address.html" %}
+{% include "plugins/rp-shop/templates/checkout/products.html" %}
+<button type="button" class="rps-next" data-rps-next hidden><span class="rps-next-title">{{ __("Next") }}</span><span class="rps-next-sub">{{ __("Continue to The Payment") }}</span></button>
+</div>
+<div class="rps-step-panel" id="rps-step-2" data-rps-panel="2">
+{% include "plugins/rp-shop/templates/checkout/order.html" %}
+{% include "plugins/rp-shop/templates/checkout/pay.html" %}
+</div>
+{% endif %}
+</form>
+</div>

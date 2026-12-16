@@ -1,0 +1,3 @@
+{# The checkout's error box: checkout.js fills and shows it; fields with aria-invalid point here. `error` is built by
+   the server and may hold a product title or label: plain text, never through __(). #}
+<div class="rps-error" role="alert" id="rps-error"{% if not error %} hidden{% endif %}>{{ error }}</div>

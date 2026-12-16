@@ -1,0 +1,46 @@
+/* Admin › Orders, order details: WooCommerce-style columns. Admin design system tokens only. */
+.rps-order-layout { display: grid; gap: var(--rp-space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) {
+  .rps-order-layout { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); }
+}
+.rps-order-main, .rps-order-side { display: grid; gap: var(--rp-space-5); min-width: 0; }
+.rps-order-layout .postbox { margin: 0; }
+
+/* General | Billing | Shipping */
+.rps-order-cols { display: grid; gap: var(--rp-space-5); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.rps-order-col { min-width: 0; overflow-wrap: anywhere; }
+.rps-order-col h3 { margin: 0 0 var(--rp-space-2); font-size: var(--rp-text-md); font-weight: var(--rp-weight-bold); line-height: var(--rp-leading-tight); color: var(--rp-text-strong); }
+.rps-order-col address { font-style: normal; margin: 0 0 var(--rp-space-2); }
+.rps-order-col h3:not(:first-child) { margin-top: var(--rp-space-4); }
+.rps-order-col p { margin: 0 0 var(--rp-space-2); }
+
+.rps-order-facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--rp-space-1) var(--rp-space-3); }
+.rps-order-facts dt { color: var(--rp-text-muted); }
+.rps-order-facts dd { margin: 0; color: var(--rp-text); }
+
+/* Totals under the items, aligned to the end */
+.rps-order-totals { max-width: 100%; margin-block: var(--rp-space-3) 0; margin-inline-start: auto; border-collapse: collapse; }
+.rps-order-totals th { overflow-wrap: anywhere; text-align: start; font-weight: var(--rp-weight); color: var(--rp-text-muted); padding-block: var(--rp-space-1); padding-inline: 0 var(--rp-space-4); }
+.rps-order-totals td { text-align: end; padding: var(--rp-space-1) 0; }
+.rps-order-totals tr:last-child th, .rps-order-totals tr:last-child td { border-top: var(--rp-line); padding-top: var(--rp-space-2); color: var(--rp-text-strong); }
+
+/* Notes: newest first, compact */
+.rps-order-notes { list-style: none; margin: var(--rp-space-4) 0 0; padding: 0; display: grid; gap: var(--rp-space-2); }
+.rps-order-notes li { margin: 0; padding: var(--rp-space-2) var(--rp-space-3); background: var(--rp-surface-2); border: var(--rp-line); border-radius: var(--rp-radius); overflow-wrap: anywhere; }
+.rps-order-notes p { margin: 0; }
+.rps-order-notes .description { margin-top: var(--rp-space-1); font-size: var(--rp-text-sm); }
+
+/* Refunds: rows under the totals, the Refund box */
+.rps-refunded { color: var(--rp-error); }
+.rps-refund-form fieldset { margin: 0 0 var(--rp-space-3); padding: 0; border: 0; }
+.rps-refund-form legend { font-weight: var(--rp-weight-medium); margin-bottom: var(--rp-space-1); }
+.rps-refund-method, .rps-refund-form p > label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: var(--rp-space-2); min-height: var(--rp-control-h-touch); }
+.rps-refund-items input { max-width: 100%; }
+
+/* Order actions: Duplicate under the status form */
+.rps-duplicate { border-top: var(--rp-line); margin-top: var(--rp-space-4); padding-top: var(--rp-space-3); }
+.rps-duplicate .button { min-height: var(--rp-control-h-touch); }
+
+/* Coupons list: Trash / Restore are small POST forms inside the row actions */
+.rps-inline-form { display: inline; }
+.rps-inline-form .button-link { min-height: var(--rp-control-h-touch); }

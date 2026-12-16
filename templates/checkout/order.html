@@ -1,0 +1,19 @@
+{# Your order: the summary table (checkout.js rebuilds #rps-summary from the quote with textContent) and the coupon
+   box (its Apply button is shown by checkout.js; without JavaScript the coupon applies when the order is placed). #}
+<section class="rps-section rps-summary" aria-live="polite">
+<h3 tabindex="-1">{{ __("Your order") }}</h3>
+<div id="rps-summary">
+{% if summary.empty %}<p class="rps-summary-empty">{{ summary.empty }}</p>
+{% else %}<table class="rps-summary-table"><tbody>{% for r in summary.rows %}<tr{% if r.cls %} class="{{ r.cls }}"{% endif %}><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>{% endfor %}</tbody></table>
+{% if summary.note %}<p class="rps-tax-note">{{ summary.note }}</p>{% endif %}{% endif %}
+</div>
+</section>
+{# Shipping choice: shown when two or more methods fit (checkout.js rebuilds the list from the quote). Without
+   JavaScript the choice counts when the order is placed; a choice that no longer fits is refused and the form comes back with the current choices. #}
+<fieldset class="rps-payment rps-shipping-choice" id="rps-shipping-choice"{% if not summary.choices or summary.choices|length < 2 %} hidden{% endif %}>
+<legend>{{ __("Shipping") }}</legend>
+<div data-rps-shipping-list>{% for c in summary.choices or [] %}<label class="rps-ship-option"><input type="radio" name="rps_shipping_method" value="{{ c.id }}"{% if c.checked %} checked{% endif %}> <span>{{ c.title }}</span> <strong>{{ c.price }}</strong></label>{% endfor %}</div>
+</fieldset>
+{% if coupon %}
+<div class="rps-coupon"><label for="rps-coupon-code">{{ __("Coupon code (optional)") }}</label><div class="rps-coupon-row"><input id="rps-coupon-code" name="coupon_code" type="text" maxlength="50" value="{{ coupon.value }}" autocomplete="off"{% if coupon.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}><button type="button" class="rps-button rps-coupon-apply" hidden>{{ __("Apply") }}</button></div></div>
+{% endif %}

@@ -1,0 +1,11 @@
+{% extends layout %}
+{# RP Shop: a product tag page. #}
+{% block main %}
+<div class="rps-catalog">
+  <header class="rps-catalog-head">
+    <h1 class="rps-catalog-title">{% if shop and shop.term_name %}{{ __("Products tagged “%s”", shop.term_name) }}{% else %}{{ __("Products") }}{% endif %}</h1>
+    {% if archive and archive.description %}<p class="rps-catalog-intro">{{ archive.description|striptags }}</p>{% endif %}
+  </header>
+  {% include "plugins/rp-shop/templates/parts/catalog.html" %}
+</div>
+{% endblock %}

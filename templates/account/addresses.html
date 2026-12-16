@@ -1,0 +1,18 @@
+{# Saved billing and shipping addresses. Needs `addresses` {billing [field], shipping [field]}; field: kind
+   (text, select, hidden), id, name, label, value, type, autocomplete, options [{code, name, selected}],
+   state_country {name, value} (the country a state list was built for; the server drops a mismatched state). #}
+<h2>{{ __("Addresses") }}</h2><p>{{ __("These fill in the checkout for you. Your next order updates them.") }}</p>
+<form method="post" action="{{ action }}" class="rps-account-form"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="addresses">
+<div class="rps-account-two">
+{% for group in [["billing", __("Billing address")], ["shipping", __("Shipping address")]] %}
+<fieldset><legend>{{ group[1] }}</legend>
+{% for f in addresses[group[0]] %}
+{% if f.state_country %}<input type="hidden" name="{{ f.state_country.name }}" value="{{ f.state_country.value }}">{% endif %}
+{% if f.kind == "hidden" %}<input type="hidden" name="{{ f.name }}" value="">
+{% elif f.kind == "select" %}<p class="rps-field"><label for="{{ f.id }}">{{ __(f.label) }}{% if f.optional %} {{ __("(optional)") }}{% endif %}</label><select id="{{ f.id }}" name="{{ f.name }}" autocomplete="{{ f.autocomplete }}"><option value="">{{ __(f.placeholder) }}</option>{% for o in f.options %}<option value="{{ o.code }}"{% if o.selected %} selected{% endif %}>{{ o.name }}</option>{% endfor %}</select></p>
+{% else %}<p class="rps-field"><label for="{{ f.id }}">{{ __(f.label) }}{% if f.optional %} {{ __("(optional)") }}{% endif %}</label><input id="{{ f.id }}" name="{{ f.name }}" type="{{ f.type }}" maxlength="{{ f.max }}" autocomplete="{{ f.autocomplete }}" value="{{ f.value }}"></p>{% endif %}
+{% endfor %}
+</fieldset>
+{% endfor %}
+</div>
+<p><button type="submit" class="rps-button">{{ __("Save addresses") }}</button></p></form>

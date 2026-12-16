@@ -1,0 +1,11 @@
+{# The customer's orders, 10 a page. Needs `orders` {list [{id, url, date, status, total, pay_url}], paged, newer_url, older_url}. #}
+<h2>{{ __("Orders") }}</h2>
+{% if not orders.list %}<p class="rps-notice">{% if orders.paged > 1 %}{{ __("No more orders.") }}{% else %}{{ __("You have no orders yet.") }}{% endif %}</p>
+{% else %}
+<div class="rps-table-wrap" tabindex="0" role="region" aria-label="{{ __("Your orders") }}"><table class="rps-account-orders"><caption class="rps-visually-hidden">{{ __("Your orders") }}</caption>
+<thead><tr><th scope="col">{{ __("Order") }}</th><th scope="col">{{ __("Date") }}</th><th scope="col">{{ __("Status") }}</th><th scope="col">{{ __("Total") }}</th><th scope="col"><span class="rps-visually-hidden">{{ __("Actions") }}</span></th></tr></thead>
+<tbody>
+{% for o in orders.list %}<tr><th scope="row"><a href="{{ o.url }}">#{{ o.id }}</a></th><td>{{ o.date }}</td><td>{{ __(o.status) }}</td><td>{{ o.total }}</td><td><span class="rps-actions"><a href="{{ o.url }}">{{ __("View") }}<span class="rps-visually-hidden"> {{ __("order") }} {{ o.id }}</span></a>{% if o.pay_url %} <a class="rps-button rps-button-small" href="{{ o.pay_url }}">{{ __("Pay") }}</a>{% endif %}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% if orders.newer_url or orders.older_url %}<nav class="rps-pager" aria-label="{{ __("Order pages") }}">{% if orders.newer_url %}<a href="{{ orders.newer_url }}">{{ __("Newer orders") }}</a>{% endif %}{% if orders.older_url %}<a href="{{ orders.older_url }}">{{ __("Older orders") }}</a>{% endif %}</nav>{% endif %}
+{% endif %}

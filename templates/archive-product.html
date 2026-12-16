@@ -1,0 +1,12 @@
+{% extends layout %}
+{# RP Shop: the Shop page (WooCommerce's shop page). The page's own content, if any, shows above the grid. #}
+{% block main %}
+<div class="rps-catalog">
+  <header class="rps-catalog-head">
+    <h1 class="rps-catalog-title">{{ post.title|safe if post else __("Shop") }}</h1>
+    {% if post and post.password_required %}{% include "plugins/rp-shop/templates/parts/protected-form.html" %}
+    {% elif post and post.content %}<div class="rps-catalog-intro entry-content">{{ post.content|safe }}</div>{% endif %}
+  </header>
+  {% if not (post and post.password_required) %}{% include "plugins/rp-shop/templates/parts/catalog.html" %}{% endif %}
+</div>
+{% endblock %}

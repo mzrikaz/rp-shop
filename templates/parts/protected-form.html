@@ -1,0 +1,7 @@
+{# Password form for a protected product or Shop page (posts to the core's password address). #}
+<form class="rps-protected" action="{{ post.password_action }}" method="post">
+  <p>{{ __("This content is password protected.") }}</p>
+  <label for="rps-post-password">{{ __("Password") }}</label>
+  <input id="rps-post-password" name="post_password" type="password" autocomplete="current-password">
+  <button type="submit" class="rps-button rps-button-small">{{ __("Enter") }}</button>
+</form>

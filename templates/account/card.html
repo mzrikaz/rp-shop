@@ -1,0 +1,10 @@
+{# Saved cards from the payment gateways (filter rpshop_saved_methods). Needs `methods` [{gateway, id, label, expires}]. #}
+<h2>{{ __("Saved card") }}</h2>
+{% if not methods %}<p class="rps-notice">{{ __("You have no saved card. You can save one when you pay for your next order.") }}</p>
+{% else %}
+<ul class="rps-cards">
+{% for m in methods %}<li><span>{{ m.label }}{% if m.expires %} · {{ __("expires %s", m.expires) }}{% endif %}</span>
+<form method="post" action="{{ action }}"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="remove_method"><input type="hidden" name="gateway" value="{{ m.gateway }}"><input type="hidden" name="method_id" value="{{ m.id }}">
+<button type="submit" class="rps-button rps-button-secondary">{{ __("Remove") }}<span class="rps-visually-hidden"> {{ m.label }}</span></button></form></li>{% endfor %}
+</ul>
+{% endif %}
