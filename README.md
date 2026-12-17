@@ -4,6 +4,8 @@ An online store for RustPress. It replaces WooCommerce and works with the WooCom
 
 Runs sandboxed (no server access beyond the permissions listed under Permissions) and works on shared hosting.
 
+![Checkout: customer details, shipping address, order summary and payment](screenshot.webp)
+
 ## What it does
 
 **For shoppers**
@@ -23,6 +25,14 @@ Runs sandboxed (no server access beyond the permissions listed under Permissions
 - Settings: store address, countries you sell and ship to, currency and price format, buying mode, payments, shipping zones (flat rate, free shipping with conditions), customer accounts (sign-up rules), emails, shop pages.
 - Six order emails (New order, Cancelled order, Failed order, Order received, Order completed, Order refunded), each editable with a test send.
 - AI tools: the site's AI agents can create draft products (drafts only, never published) and read the store status, product options and shipping zones. Changing a product's status (publish, draft, private), deleting a product (permanent, no trash) and any shipping change wait for your approval.
+
+## Screenshots
+
+![Shop page with categories, product search and sale prices](screenshots/1.webp)
+
+![Product page with gallery, quantity and Add to cart](screenshots/2.webp)
+
+![My account: sign in or create an account](screenshots/3.webp)
 
 ## Setup
 
@@ -75,4 +85,4 @@ Add-ons use RP Shop's public hooks (payment gateways, order paid, coupons, check
 
 ## Licence
 
-MIT. See LICENSE. Country and state codes and address rules match WooCommerce's lists so that existing orders keep matching.
+MIT. See LICENSE. The icon (icon.svg) is based on Lucide's shopping-bag icon (ISC licence); its notice is in LICENSE. Country and state codes and address rules match WooCommerce's lists so that existing orders keep matching.
