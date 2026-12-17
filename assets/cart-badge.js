@@ -4,7 +4,9 @@
   'use strict';
   var cfg = window.rpsCartBadge;
   if (!cfg || !cfg.url) return;
-  var m = document.cookie.match(/(?:^|;\s*)rp_rp-shop__count=(\d{1,5})(?:;|$)/);
+  // Sandboxed frames (previews) can't read cookies: no badge there.
+  var m;
+  try { m = document.cookie.match(/(?:^|;\s*)rp_rp-shop__count=(\d{1,5})(?:;|$)/); } catch (e) { return; }
   var n = m ? parseInt(m[1], 10) : 0;
   if (!(n > 0)) return;
   var target;

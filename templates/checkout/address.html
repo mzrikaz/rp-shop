@@ -1,12 +1,13 @@
 {# Shipping address. The state field is rebuilt by checkout.js when the country changes: keep #rps-state-wrap
-   with data-country and the hidden rps_state_country (the country the state list was built for). #}
+   with data-country and the hidden rps_state_country (the country the state list was built for).
+   data-rps-search: combobox.js turns the select into a type-to-search box (the select stays, hidden). #}
 <section class="rps-section rps-address">
 <h3>{{ __("Shipping address") }}</h3>
 <div class="rps-row">{% set f = fields.first_name %}{% include "plugins/rp-shop/templates/checkout/field.html" %}{% set f = fields.last_name %}{% include "plugins/rp-shop/templates/checkout/field.html" %}</div>
 {% set f = fields.address_1 %}{% include "plugins/rp-shop/templates/checkout/field.html" %}
 {% set f = fields.address_2 %}{% include "plugins/rp-shop/templates/checkout/field.html" %}
 <div class="rps-row">{% set f = fields.city %}{% include "plugins/rp-shop/templates/checkout/field.html" %}{% set f = fields.postcode %}{% include "plugins/rp-shop/templates/checkout/field.html" %}</div>
-<p class="rps-field rps-field-country"><label for="rps-country">{{ __("Country / Region") }} <span class="rps-req" aria-hidden="true">*</span></label><select id="rps-country" name="rps_country" autocomplete="country" required aria-required="true"{% if country.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}>
+<p class="rps-field rps-field-country"><label for="rps-country">{{ __("Country / Region") }} <span class="rps-req" aria-hidden="true">*</span></label><select id="rps-country" name="rps_country" autocomplete="country" data-rps-search required aria-required="true"{% if country.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}>
 <option value="">{{ __("Select a country / region…") }}</option>
 {% for c in country.options %}<option value="{{ c.code }}"{% if c.selected %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
 </select></p>
@@ -14,7 +15,7 @@
 {% if state.type == "hidden" %}<input type="hidden" name="rps_state" value="">
 {% else %}
 <p class="rps-field rps-field-state"><label for="rps-state">{{ __(state.label) }}{% if state.required %} <span class="rps-req" aria-hidden="true">*</span>{% else %} <span class="rps-sub-label">{{ __("(optional)") }}</span>{% endif %}</label>
-{% if state.type == "select" %}<select id="rps-state" name="rps_state" autocomplete="address-level1"{% if state.required %} required aria-required="true"{% endif %}{% if state.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}>
+{% if state.type == "select" %}<select id="rps-state" name="rps_state" autocomplete="address-level1" data-rps-search{% if state.required %} required aria-required="true"{% endif %}{% if state.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}>
 <option value="">{{ __("Select an option…") }}</option>
 {% for o in state.options %}<option value="{{ o.code }}"{% if o.selected %} selected{% endif %}>{{ o.name }}</option>{% endfor %}
 </select>

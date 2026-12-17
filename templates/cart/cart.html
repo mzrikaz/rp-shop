@@ -1,12 +1,12 @@
 {# Cart page ([woocommerce_cart], lib/cart.js cartPage). mode "buy_now": the store sells from the checkout page,
    so only a link there. The form posts to /rp-shop/cart: keep _wpnonce, qty_<id>, rps_action and rps_remove. #}
 {% if mode == "buy_now" %}
-<div class="rps-wrap"><p class="rps-notice">{{ __("Choose your quantity and place your order on the checkout page.") }} <a class="rps-button" href="{{ checkout_url }}">{{ __("Go to checkout") }}</a></p></div>
+<div class="rps-wrap"><div class="rps-notice rps-empty-state"><p>{{ __("Choose your quantity and place your order on the checkout page.") }}</p><a class="rps-button" href="{{ checkout_url }}">{{ __("Go to checkout") }}</a></div></div>
 {% else %}
 <div class="rps-wrap rps-cart">
 {% if notice %}<div class="rps-notice rps-notice-{{ notice.kind }}" role="{% if notice.kind == "error" %}alert{% else %}status{% endif %}">{{ __(notice.text) }}</div>{% endif %}
 {% if not lines %}
-<p class="rps-cart-empty">{{ __("Your cart is currently empty.") }}</p><p><a class="rps-button rps-button-small" href="{{ shop_url }}">{{ __("Return to shop") }}</a></p>
+<div class="rps-notice rps-empty-state rps-cart-empty"><p>{{ __("Your cart is currently empty.") }}</p><a class="rps-button" href="{{ shop_url }}">{{ __("Return to shop") }}</a></div>
 {% else %}
 <form class="rps-cart-form" method="post" action="{{ action }}">
 {# The first submit button is the form's default: Enter in a quantity box updates, it never removes a line. #}

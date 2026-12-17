@@ -63,12 +63,21 @@
     if (on) ids.push('rps-error');
     if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
   }
-  // "Create an account" ticked: its username/password become required (the server checks either way).
+  // "Create an account" ticked: its username/password show and become required (the server checks either way).
+  // Without JavaScript they stay visible (optional unless ticked).
   var accountBox = document.getElementById('rps-create-account');
   var accountFields = form.querySelector('[data-rps-account-fields]');
+  if (accountBox && accountFields) {
+    if (!accountFields.id) accountFields.id = 'rps-account-fields';
+    accountBox.setAttribute('aria-controls', accountFields.id);
+  }
   function syncAccount() {
     if (!accountBox || !accountFields) return;
+    accountFields.hidden = !accountBox.checked;
+    accountBox.setAttribute('aria-expanded', accountBox.checked ? 'true' : 'false');
     accountFields.querySelectorAll('input').forEach(function (el) {
+      // Unticked: not sent either (a typed password never travels with a guest order).
+      el.disabled = !accountBox.checked;
       el.required = accountBox.checked;
       if (accountBox.checked) el.setAttribute('aria-required', 'true'); else el.removeAttribute('aria-required');
     });
@@ -197,7 +206,9 @@
     var old = form.querySelector('[name="rps_state"]');
     // Only typed text carries over (a dropdown code means something else in another country: US AL, BR AL).
     var wasText = old && old.tagName === 'INPUT' && old.type === 'text';
-    var keep = wasText ? String(old.value || '') : '';
+    // A searchable state box: its typed or autofilled name (matched by name below, never a code).
+    var box = stateWrap.querySelector('.rps-combo-input');
+    var keep = wasText ? String(old.value || '') : (box ? String(box.value || '').trim() : '');
     if (old && old.getAttribute('aria-invalid') === 'true' && errorFrom === 'submit') showError('');
     stateWrap.replaceChildren();
     var sc = document.createElement('input');
@@ -231,6 +242,8 @@
     var el;
     if (f.type === 'select') {
       el = document.createElement('select');
+      // combobox.js (watching #rps-state-wrap) makes it searchable.
+      el.setAttribute('data-rps-search', '');
       var first = document.createElement('option');
       first.value = '';
       first.textContent = 'Select an option…';
@@ -258,6 +271,7 @@
     p.appendChild(label);
     p.appendChild(el);
     stateWrap.appendChild(p);
+    if (window.rpsCombo) window.rpsCombo.scan(p);
   }
 
   // Names ride along with the next quote; they never trigger one on their own (keeps the quote limit for real changes).

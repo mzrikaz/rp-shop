@@ -9,7 +9,7 @@
 {% for f in addresses[group[0]] %}
 {% if f.state_country %}<input type="hidden" name="{{ f.state_country.name }}" value="{{ f.state_country.value }}">{% endif %}
 {% if f.kind == "hidden" %}<input type="hidden" name="{{ f.name }}" value="">
-{% elif f.kind == "select" %}<p class="rps-field"><label for="{{ f.id }}">{{ __(f.label) }}{% if f.optional %} {{ __("(optional)") }}{% endif %}</label><select id="{{ f.id }}" name="{{ f.name }}" autocomplete="{{ f.autocomplete }}"><option value="">{{ __(f.placeholder) }}</option>{% for o in f.options %}<option value="{{ o.code }}"{% if o.selected %} selected{% endif %}>{{ o.name }}</option>{% endfor %}</select></p>
+{% elif f.kind == "select" %}<p class="rps-field"><label for="{{ f.id }}">{{ __(f.label) }}{% if f.optional %} {{ __("(optional)") }}{% endif %}</label><select id="{{ f.id }}" name="{{ f.name }}" autocomplete="{{ f.autocomplete }}" data-rps-search><option value="">{{ __(f.placeholder) }}</option>{% for o in f.options %}<option value="{{ o.code }}"{% if o.selected %} selected{% endif %}>{{ o.name }}</option>{% endfor %}</select></p>
 {% else %}<p class="rps-field"><label for="{{ f.id }}">{{ __(f.label) }}{% if f.optional %} {{ __("(optional)") }}{% endif %}</label><input id="{{ f.id }}" name="{{ f.name }}" type="{{ f.type }}" maxlength="{{ f.max }}" autocomplete="{{ f.autocomplete }}" value="{{ f.value }}"></p>{% endif %}
 {% endfor %}
 </fieldset>

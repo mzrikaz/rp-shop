@@ -7,7 +7,7 @@
 {% set f = fields.email %}{% include "plugins/rp-shop/templates/checkout/field.html" %}
 {% set f = fields.phone %}{% include "plugins/rp-shop/templates/checkout/field.html" %}
 {% if account %}
-<div class="rps-account">
+<div class="rps-account-box">
 {% if account.required %}
 <input type="hidden" name="rps_create_account" value="1"><p>{{ __("An account is created for you with this email, to see your orders.") }}</p>
 {% else %}

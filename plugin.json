@@ -1,6 +1,6 @@
 {
   "name": "RP Shop",
-  "version": "0.21.2",
+  "version": "0.23.0",
   "description": "Online store for RustPress: a drop-in replacement for WooCommerce that reads your existing WooCommerce data.",
   "author": "Witsberry Ltd",
   "author_uri": "https://witsberry.com",
