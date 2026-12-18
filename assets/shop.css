@@ -19,8 +19,12 @@
   color: var(--rps-ink);
   text-align: start;
   line-height: 1.5;
-  max-width: 40rem;
+  /* Full width of the theme's content area: the theme's container sets width and gutters.
+     Themes cap it with --rps-max-width (read here, never declared, so :root or a parent can set it). */
+  width: 100%;
+  max-width: var(--rps-max-width, none);
   margin-inline: auto;
+  box-sizing: border-box;
 }
 /* Browsers without color-mix: hover keeps the accent (never a transparent button). */
 @supports not (color: color-mix(in srgb, red 50%, #000)) {
@@ -157,7 +161,8 @@
 .rps-submit-total:empty { display: none; }
 
 /* Two steps (CartFlows layout): white card, tabs on top, one panel at a time with JavaScript. */
-.rps-checkout.rps-two-step { gap: 0; background: var(--rps-surface); border: 1px solid var(--rps-line); border-radius: var(--rps-radius); }
+/* Two-step funnel is one column: kept to a readable width inside the full-width wrapper. */
+.rps-checkout.rps-two-step { max-width: 40rem; margin-inline: auto; gap: 0; background: var(--rps-surface); border: 1px solid var(--rps-line); border-radius: var(--rps-radius); }
 /* No overflow: hidden on the box (it would cut off a searchable dropdown's list): the tabs take the corners. */
 .rps-steps li:first-child .rps-step { border-start-start-radius: max(0px, calc(var(--rps-radius) - 1px)); }
 .rps-steps li:last-child .rps-step { border-start-end-radius: max(0px, calc(var(--rps-radius) - 1px)); }
@@ -204,12 +209,16 @@
 .rps-note { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: #5f6368; }
 .rps-notice { margin: 0; padding: 16px; border: 1px solid var(--rps-line); border-radius: var(--rps-radius); display: grid; gap: 12px; justify-items: start; }
 .rps-notice .rps-button { width: 100%; }
+/* A notice alone on the page (notice.html, views.js fallback) stays readable on wide content areas. */
+.rps-wrap > .rps-notice:only-child { max-width: 40rem; }
+/* Server text may hold a long email (account notices, confirm step): wrap it, never scroll sideways. */
+.rps-notice, .rps-confirm p { overflow-wrap: anywhere; }
 @media (min-width: 480px) { .rps-notice .rps-button { width: auto; } }
 /* Empty cart and similar: a calm centred block instead of a bare line. */
 .rps-empty-state { width: 100%; max-width: 40rem; margin-inline: auto; box-sizing: border-box; padding: 48px 24px; justify-items: center; text-align: center; background: var(--rps-surface); }
 .rps-empty-state > p { margin: 0; font-size: 1.125rem; }
 /* Order received / pay: a short summary box (order number, total, method), then the products. */
-.rps-received, .rps-pay { display: grid; gap: 16px; }
+.rps-received, .rps-pay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 48rem; }
 .rps-pay h3 { margin: 0; font-size: 1.25rem; }
 .rps-order-overview, .rps-order-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
 .rps-order-overview { padding: 4px 16px; border: 1px solid var(--rps-line); border-radius: var(--rps-radius); background: var(--rps-surface); }
@@ -219,7 +228,7 @@
 .rps-order-items li { padding: 8px 0; border-bottom: 1px solid var(--rps-line); overflow-wrap: anywhere; }
 .rps-received-message { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 /* Product page */
-.rps-product-page { max-width: 1140px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 32px; }
+.rps-product-page { padding-block: 32px 64px; display: grid; gap: 32px; }
 @media (min-width: 768px) { .rps-product-page { grid-template-columns: 1fr 1fr; align-items: start; padding-top: 48px; } .rps-product-description { grid-column: 1 / -1; } }
 .rps-product-media img { display: block; width: 100%; height: auto; }
 .rps-product-summary { display: grid; gap: 16px; align-content: start; }
@@ -244,7 +253,6 @@
 .rps-option-sku { margin: 0; color: var(--rps-muted); font-size: 0.875rem; }
 .rps-buy button:disabled { opacity: 0.55; cursor: not-allowed; }
 /* One-page checkout (/checkout/): details left, order and payment right on wide screens. */
-.rps-wrap.rps-wrap-wide { max-width: 72rem; padding-inline: 20px; box-sizing: border-box; }
 .rps-one-page { display: grid; gap: 32px; align-items: start; }
 .rps-one-page > .rps-error { grid-column: 1 / -1; }
 .rps-col { display: grid; gap: 32px; min-width: 0; }
@@ -260,7 +268,7 @@
 .rps-cart-edit { margin: 0; }
 .rps-cart-edit a, .rps-notice a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Cart page */
-.rps-wrap.rps-cart { max-width: 72rem; display: grid; gap: 24px; padding-inline: 20px; box-sizing: border-box; }
+.rps-wrap.rps-cart { display: grid; gap: 24px; }
 /* Wide screens: lines on the left, totals box on the right. */
 @media (min-width: 960px) {
   .rps-cart:has(.rps-cart-form) { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; gap: 48px; }
@@ -289,7 +297,9 @@
 .rps-cart-subtotal strong { font-size: 1.125rem; }
 .rps-cart-totals h2 { margin: 0; font-size: 1.25rem; }
 .rps-cart-subtotal { margin: 0; display: flex; justify-content: space-between; gap: 12px; }
-.rps-cart-empty { margin: 0; }
+.rps-cart-empty { margin-block: 0; }
+/* A status notice above the empty cart lines up with it. */
+.rps-cart > .rps-notice:has(+ .rps-empty-state) { width: 100%; max-width: 40rem; margin-inline: auto; box-sizing: border-box; }
 .rps-card-form { margin: 0; }
 .rps-card-form .rps-button { width: 100%; }
 /* Product gallery */
@@ -307,7 +317,7 @@
 .rps-protected input:focus-visible, .rps-protected button:focus-visible { outline: 3px solid var(--rps-focus); outline-offset: 2px; }
 .rps-protected .rps-button { width: auto; justify-self: start; }
 /* Catalog: Shop page, category and tag pages */
-.rps-catalog { max-width: 1140px; padding: 32px 20px 64px; display: grid; gap: 24px; }
+.rps-catalog { padding-block: 32px 64px; display: grid; gap: 24px; }
 .rps-catalog-head { display: grid; gap: 8px; }
 .rps-catalog-title { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; overflow-wrap: anywhere; }
 .rps-catalog-intro { margin: 0; color: var(--rps-muted); max-width: 65ch; }
@@ -349,7 +359,11 @@
 .rps-pages [aria-current] { background: var(--rps-accent); border-color: var(--rps-accent); color: var(--rps-on-accent); font-weight: 700; }
 .rps-pages-gap { padding: 0 4px; color: var(--rps-muted); }
 /* My account */
-.rps-wrap.rps-account { max-width: 60rem; display: grid; gap: 24px; }
+.rps-wrap.rps-account { display: grid; gap: 24px; }
+/* One shrinkable column (0,1,0, so .rps-account-signed-in below still sets its own columns). */
+.rps-account { grid-template-columns: minmax(0, 1fr); }
+/* Signed out with sign-in only, and the email confirm step: one short form, kept readable. Sign-in + sign-up (.rps-account-two) use the width. */
+.rps-account-auth:not(.rps-account-two), .rps-account .rps-confirm { max-width: 28rem; }
 .rps-account h2 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.2; }
 .rps-account h3 { margin: 24px 0 8px; font-size: 1.125rem; }
 .rps-account-form { display: grid; gap: 12px; }
@@ -359,7 +373,7 @@
 .rps-account-form p { margin: 0; }
 .rps-account .rps-button { width: auto; }
 .rps-account-two { display: grid; gap: 24px; }
-@media (min-width: 720px) { .rps-account-two { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (min-width: 720px) { .rps-account-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 .rps-account-signed-in { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 840px) { .rps-account-signed-in { grid-template-columns: 13rem minmax(0, 1fr); align-items: start; } .rps-account-signed-in > .rps-notice { grid-column: 1 / -1; } }
 .rps-account-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -397,7 +411,7 @@
 .rps-link-button:active { transform: translateY(1px); }
 .rps-notice-success { border-color: #2e7d32; background: #f1f8f1; }
 .rps-notice-error { border-color: var(--rps-error); color: var(--rps-error); background: #fdf2f1; }
-.rps-account address { font-style: normal; line-height: 1.6; }
+.rps-account address { font-style: normal; line-height: 1.6; overflow-wrap: anywhere; }
 /* Reviews: stars, product page list and form, order page links. Star gold #a86b00 on white is 4.5:1, empty #767676 4.5:1. */
 .rps-product-page { --rps-star: #a86b00; --rps-star-empty: #767676; }
 .rps-stars { position: relative; display: inline-block; flex: none; font-size: 1rem; line-height: 1; letter-spacing: 2px; color: var(--rps-star-empty, #767676); white-space: nowrap; vertical-align: -2px; }

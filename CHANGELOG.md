@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.24.6
+- Licence changed to GPL-2.0-or-later (0.24.5 and earlier were MIT).
+
+## 0.24.5
+- Fixed: My account › Addresses showed "This page is being rebuilt" instead of the address form. The check that hides old saved checkout copies now looks only at what is saved in the page, not at the shop's own forms.
+
+## 0.24.4
+- The sign-in, sign-out and lost-password screens show your site logo (Settings › General › Site logo). Without a logo they show the standard mark and site name, instead of an empty box.
+- These screens now have a calm neutral look (dark button, system font) that themes can restyle with `--rps-login-*` CSS properties. The old store's red colours, font and picture are gone.
+
+## 0.24.3
+- The cart, checkout, My account, shop and product pages now use the full width of the theme's content area, whether the theme is full width or boxed, so they fit any theme. Short pieces stay easy to read: a message on its own, the sign-in form on its own, the two-step checkout and the order received page keep a narrower width.
+- Themes can set a maximum width with the `--rps-max-width` CSS property (no maximum by default).
+
+## 0.24.2
+- Shop › Settings › Pages: choose the Shop, Cart, Checkout and My account pages (before, only the terms page could be chosen). Changes show at once. If the Checkout or My account page is not at /checkout/ or /my-account/, the tab shows a warning, because the shop's links use those addresses.
+- Fresh install, as WooCommerce does: on activation (and once on the first admin page after this update) each page not chosen yet is set to an existing published page (by its shortcode, else its address), or created if there is none. Pages already chosen are never changed, no page is created twice, and once you save the Pages tab (None included) it never runs again. Each step is written to Tools › Logs.
+
+## 0.24.1
+- Fixed: on a site that never had WooCommerce, administrators did not see Shop › Coupons, Reports and Settings. Administrators now get the two shop permissions WooCommerce gives them (manage the shop, view reports), once, on the first admin page after the update.
+- If one part of the shop fails to load, the rest still loads and the problem is written to Tools › Logs.
+
+## 0.24.0
+- Works on a fresh site with no WooCommerce data: RP Shop creates its own tables for order items, order stats, shipping zones and tax rates when it is turned on, so customers can order straight away. Until you add shipping zones in Shop › Settings › Shipping, every order ships free.
+- Sites moved from WooCommerce keep using the WooCommerce tables exactly as before. A site uses one or the other, never both.
+- If only some WooCommerce tables exist, orders and shipping changes are still refused, and Shop › Orders says which tables are missing.
+- Order items and order stats are now saved together in one step.
+
+## 0.23.8
+- Sites that never had WooCommerce: the checkout no longer breaks. No shipping tables means no zones (every order ships free). If only some shipping tables exist, or taxes are on without the tax rates table, orders are refused rather than charged a wrong price or no tax.
+- Without the WooCommerce order tables, customers are told the shop cannot take orders yet (no half-made orders or accounts); staff still see the form under a warning. Shop › Orders, Shop › Settings › Shipping and the status and shipping AI tools say which tables are missing instead of failing.
+
+## 0.23.7
+- Cart template gets subtotal_amount, item_count for themes (plus currency_decimals). Nothing existing changed.
+
 ## 0.23.6
 - Clearer public description and README: requirements, installation, settings and FAQ. No change to how the shop works.
 

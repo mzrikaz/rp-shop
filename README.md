@@ -46,6 +46,8 @@ It runs sandboxed (no server access beyond the permissions listed below) and wor
 1. In your RustPress admin, open **Plugins › Add New**.
 2. Find **RP Shop**, click Install, then Activate.
 3. On a site moved from WordPress, your WooCommerce products, orders and settings show up straight away. WooCommerce itself does not need to be installed.
+4. On a new site with no WooCommerce data, RP Shop creates its own tables for orders, shipping zones and tax rates when you activate it. Add products, then set up shipping in Shop › Settings › Shipping (until then every order ships free).
+5. Like WooCommerce, RP Shop sets up the Shop, Cart, Checkout and My account pages when you activate it. It uses pages you already have (the page holding the cart, checkout or account shortcode, or the page at /shop/, /cart/, /checkout/ or /my-account/) and creates only the ones missing. Pages already chosen are never changed, and after you save Shop › Settings › Pages your choices (None included) are kept. What it did is written to Tools › Logs.
 
 ## Settings
 
@@ -56,16 +58,18 @@ All under **Shop › Settings**:
 - **Payments**: turn payment methods on and set their order. Each method is an add-on plugin with its own settings here.
 - **Accounts**: guest checkout, sign-in at checkout, who can sign up and where (My account, checkout), password and username options.
 - **Emails**: each order email's on/off switch, recipients, subject, heading and text, with a test send.
-- **Pages**: your terms and conditions page. The shop and cart use the pages WooCommerce set up; checkout is at /checkout/ and the customer account at /my-account/.
+- **Pages**: the Shop, Cart, Checkout, My account and terms and conditions pages (published pages). Sites moved from WooCommerce keep the pages they had. Checkout and account links use the addresses /checkout/ and /my-account/, so keep those pages at those addresses; the tab warns you if a chosen page is somewhere else.
 
 After setting up, place a test order.
 
 ## Themes
 
-RP Shop's pages follow the active theme's colours and fonts. Themes can:
+RP Shop's pages follow the active theme's colours and fonts, and take the full width of the theme's content area (the theme's container sets the width and side spacing; RP Shop adds no side padding). Short pieces keep a readable width on their own: a lone message, the sign-in form without sign-up, the two-step checkout and the order received page. Themes can:
+- cap the width with `--rps-max-width` (default none), e.g. `.rps-wrap { --rps-max-width: 72rem; }`, or style `.rps-wrap`, `.rps-wrap-wide` (one-page checkout), `.rps-cart`, `.rps-account`, `.rps-catalog`, `.rps-product-page`;
 - set the `--rps-*` CSS properties or style the `rps-*` classes;
 - override any template by copying it to `templates/plugins/rp-shop/<file>` in the theme;
 - read `shop_page` (cart, checkout or account) and `shop_cart_url` on shop pages, for example for a simpler checkout header;
+- in the cart template (`cart/cart.html`), read `subtotal_amount` (the subtotal as a number, e.g. 42.5; 0 when the cart is empty), `item_count` (number of items) and `currency_decimals`, for example for a free-shipping progress bar. The subtotal is before coupons, shipping and tax, so treat the bar as a hint (checkout decides); out-of-stock products are not counted; these are not set when the store sells with Buy now (no cart);
 - add `data-rps-search` to any select to make it searchable.
 
 ## Add-ons
@@ -78,8 +82,9 @@ The hook list for developers is in AGENTS.md.
 
 ## What it stores
 
-- WooCommerce's own tables and records: products, orders (post type shop_order), refunds, coupons, order items, shipping zones, tax rates, order stats, and the woocommerce_* options.
-- Its own tables: carts (visitor carts, cleaned up over time), order_notes, reviews, captures, refund_locks, payment_retries. When you delete the plugin, RustPress offers to remove them; leftovers can be removed in **Tools › Database**.
+- WooCommerce's records: products, orders (post type shop_order), refunds, coupons, and the woocommerce_* options.
+- Order items, order stats, shipping zones and tax rates: on a site moved from WooCommerce, in WooCommerce's own tables (used in place). On a new site, in RP Shop's own tables with the same columns: order_items, order_itemmeta, order_stats, shipping_zones, shipping_zone_locations, shipping_zone_methods, tax_rates. A site uses one set, never both.
+- Its own tables: carts (visitor carts, cleaned up over time), order_notes, reviews, captures, refund_locks, payment_retries (and the order and shipping tables above on a new site). When you delete the plugin, RustPress offers to remove them; leftovers can be removed in **Tools › Database**.
 - Options named woocommerce_rpshop_*. They sit with WooCommerce's settings and stay when the plugin is deleted, so WooCommerce data is never lost by accident.
 - Orders keep the buyer's IP address and browser user agent, as WooCommerce does. They also keep a review-link token, the checkout session id and the ordered cart lines (order meta, not shown publicly).
 - Customer accounts use the customer role and keep their saved addresses in user meta; email confirmation keeps a hashed token and the confirmed address in user meta.
@@ -89,7 +94,7 @@ The hook list for developers is in AGENTS.md.
 
 - Read and change content (`content:read`, `content:write`): products, orders, coupons, refunds.
 - Site options (`options`): WooCommerce and RP Shop settings.
-- Existing database tables it names (`tables`): woocommerce_order_items, woocommerce_order_itemmeta, woocommerce_shipping_zones, woocommerce_shipping_zone_locations, woocommerce_shipping_zone_methods, woocommerce_tax_rates, wc_order_stats.
+- Existing database tables it names (`tables`): woocommerce_order_items, woocommerce_order_itemmeta, woocommerce_shipping_zones, woocommerce_shipping_zone_locations, woocommerce_shipping_zone_methods, woocommerce_tax_rates, wc_order_stats. Used only when they all exist (a site moved from WooCommerce).
 - Send email (`mail`): order emails and account confirmation.
 - Admin screens (`admin`): the Shop menu's scripts and styles.
 - Users (`users`): customer accounts created at checkout or in My account.
@@ -97,10 +102,10 @@ The hook list for developers is in AGENTS.md.
 ## FAQ
 
 **Do I need WooCommerce installed?**
-No. RP Shop reads the data WooCommerce left behind and takes its place.
+No. RP Shop reads the data WooCommerce left behind and takes its place. On a new site without WooCommerce data it works on its own.
 
 **Can I go back to WooCommerce later?**
-Products, orders, coupons, customers and shipping zones stay in WooCommerce's format, so WooCommerce can read them. Order notes, open carts and payment holds are kept in RP Shop's own tables and would not carry over.
+On a site moved from WooCommerce, products, orders, coupons, customers and shipping zones stay in WooCommerce's format and tables, so WooCommerce can read them. On a new site, order items, order stats and shipping zones are in RP Shop's own tables (same columns), which WooCommerce does not read. Order notes, open carts and payment holds are kept in RP Shop's own tables and would not carry over.
 
 **Does checkout work without JavaScript?**
 Yes. Checkout, cart and account forms all post normally; JavaScript only adds live totals, steps and search.
@@ -113,6 +118,6 @@ Yes. See Themes above: CSS properties, classes and template overrides.
 
 ## Licence and credits
 
-MIT. See LICENSE. Made by [Witsberry Ltd](https://witsberry.com).
+GPL-2.0-or-later (GNU General Public License, version 2 or any later version). See LICENSE. Versions 0.24.5 and earlier were released under MIT. Made by [Witsberry Ltd](https://witsberry.com).
 
 The icon (icon.svg) is based on Lucide's shopping-bag icon (ISC licence); its notice is in LICENSE. Country and state codes and address rules match WooCommerce's lists so that existing orders keep matching.
