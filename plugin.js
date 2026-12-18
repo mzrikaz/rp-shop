@@ -25,6 +25,8 @@ require('./lib/ai-products.js').register(rp);
 require('./lib/ai-shipping.js').register(rp);
 require('./lib/admin/product-columns.js').register(rp);
 require('./lib/product-price.js').register(rp);
+// Clears cached page addresses, categories and payment choices when what they hold changes (AGENTS.md › Caches).
+require('./lib/cache-clear.js').register(rp);
 // Own tables, shop manager capabilities, daily sales job.
 rp.onActivate(async () => {
   await require('./lib/order-notes.js').ensure(rp);

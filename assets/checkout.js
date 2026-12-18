@@ -527,6 +527,14 @@
             return;
           }
         }
+        // This page's payment choices or terms checkbox are out of date (changed while the tab was open): send the
+        // form the plain way, so the server comes back with the entries kept, the current choices and its message.
+        var staleGateway = j && j.field === 'payment_method' && form.querySelector('[name="payment_method"]:checked');
+        var missingTerms = j && j.field === 'terms' && !form.querySelector('[name="terms"]');
+        if (staleGateway || missingTerms) {
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
         // State refused: rebuild the field for the chosen country first (the live list may be stale).
         if (j && j.state_field && countryEl) { stateCountry = null; buildState(j.state_field, countryEl.value); }
         showError((j && j.error) || 'We could not place your order. Please try again.', j && j.field);

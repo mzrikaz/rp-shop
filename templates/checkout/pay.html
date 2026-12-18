@@ -2,7 +2,7 @@
 <section class="rps-section">
 {% if gateways %}
 <fieldset class="rps-payment"><legend>{{ __("Payment") }}</legend>
-{% for g in gateways %}<label class="rps-gateway"><input type="radio" name="payment_method" value="{{ g.id }}"{% if g.checked %} checked{% endif %}> <span>{{ g.title }}</span>{% if g.icon %}<img class="rps-gateway-icon" src="{{ g.icon.url }}" alt="{{ g.icon.alt }}" loading="lazy" decoding="async">{% endif %}{% if g.description %}<small>{{ g.description }}</small>{% endif %}</label>{% endfor %}
+{% for g in gateways %}<label class="rps-gateway"><input type="radio" name="payment_method" value="{{ g.id }}"{% if g.checked %} checked{% endif %}{% if payment_invalid is defined and payment_invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}> <span>{{ g.title }}</span>{% if g.icon %}<img class="rps-gateway-icon" src="{{ g.icon.url }}" alt="{{ g.icon.alt }}" loading="lazy" decoding="async">{% endif %}{% if g.description %}<small>{{ g.description }}</small>{% endif %}</label>{% endfor %}
 </fieldset>
 {% else %}
 <p class="rps-error" role="alert">{{ __("Online payment is not available right now. Please contact us to order.") }}</p>
