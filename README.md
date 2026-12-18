@@ -1,8 +1,11 @@
-# RP Shop
+# RP Shop: a RustPress plugin for online stores (WooCommerce alternative)
 
-An online store for RustPress. It replaces WooCommerce and works with the WooCommerce data you already have: products, orders, customers, coupons, shipping zones and settings stay where they are, so a WordPress shop moves over without an import.
+[![Downloads](https://img.shields.io/github/downloads/mzrikaz/rp-shop/total)](https://github.com/mzrikaz/rp-shop/releases)
+[![Release](https://img.shields.io/github/v/release/mzrikaz/rp-shop)](https://github.com/mzrikaz/rp-shop/releases/latest)
 
-Runs sandboxed (no server access beyond the permissions listed under Permissions) and works on shared hosting.
+RP Shop is a [RustPress](https://rustpress.witsberry.com) plugin that runs an online store: products, cart, checkout, orders, coupons, shipping, customer accounts and order emails. It takes the place of WooCommerce and works with the WooCommerce data you already have: products, orders, customers, coupons, shipping zones and settings stay where they are, so a shop moved from WordPress keeps working without an import.
+
+It runs sandboxed (no server access beyond the permissions listed below) and works on shared hosting.
 
 ![Checkout: customer details, shipping address, order summary and payment](screenshot.webp)
 
@@ -20,9 +23,8 @@ Runs sandboxed (no server access beyond the permissions listed under Permissions
 **For shop owners** (menu: Shop)
 - Orders: list, filters, status changes, notes, refunds, duplicate order, capture of held card payments.
 - Customers: list with spend and order counts, CSV export.
-- Reports: sales by day, week or month, by product, coupon and payment method, CSV export.
+- Reports: sales by day or month, by product, coupon and payment method, CSV export.
 - Coupons: percent or fixed amount, free shipping, expiry, minimum and maximum spend, product rules, usage limits, allowed emails.
-- Settings: store address, countries you sell and ship to, currency and price format, buying mode, payments, shipping zones (flat rate, free shipping with conditions), customer accounts (sign-up rules), emails, shop pages.
 - Six order emails (New order, Cancelled order, Failed order, Order received, Order completed, Order refunded), each editable with a test send.
 - AI tools: the site's AI agents can create draft products (drafts only, never published) and read the store status, product options and shipping zones. Changing a product's status (publish, draft, private), deleting a product (permanent, no trash) and any shipping change wait for your approval.
 
@@ -34,14 +36,29 @@ Runs sandboxed (no server access beyond the permissions listed under Permissions
 
 ![My account: sign in or create an account](screenshots/3.webp)
 
-## Setup
+## Requirements
 
-1. Install and activate RP Shop. On a site moved from WordPress, your WooCommerce products, orders and settings show up straight away.
-2. Go to **Shop › Settings › General**: check the store address, currency and the countries you sell and ship to. Choose the buying mode (Cart or Buy now).
-3. **Shop › Settings › Payments**: turn on a payment method. Payment methods are separate add-on plugins (for example RP Shop PayHere).
-4. **Shop › Settings › Shipping**: add shipping zones and methods. With no method turned on, orders ship free.
-5. **Shop › Settings › Pages**: choose your terms and conditions page. The shop and cart use the pages WooCommerce set up; checkout is at /checkout/ and the customer account at /my-account/.
-6. Place a test order.
+- RustPress 0.1.36 or later.
+- No other plugin is required. Payment methods come as add-ons (see Add-ons).
+
+## Installation
+
+1. In your RustPress admin, open **Plugins › Add New**.
+2. Find **RP Shop**, click Install, then Activate.
+3. On a site moved from WordPress, your WooCommerce products, orders and settings show up straight away. WooCommerce itself does not need to be installed.
+
+## Settings
+
+All under **Shop › Settings**:
+
+- **General**: store address, currency and price format, the countries you sell and ship to, default customer location, coupons on or off, buying mode (Cart or Buy now), product reviews.
+- **Shipping**: shipping zones and their methods (flat rate, free shipping with conditions). With no method turned on, orders ship free.
+- **Payments**: turn payment methods on and set their order. Each method is an add-on plugin with its own settings here.
+- **Accounts**: guest checkout, sign-in at checkout, who can sign up and where (My account, checkout), password and username options.
+- **Emails**: each order email's on/off switch, recipients, subject, heading and text, with a test send.
+- **Pages**: your terms and conditions page. The shop and cart use the pages WooCommerce set up; checkout is at /checkout/ and the customer account at /my-account/.
+
+After setting up, place a test order.
 
 ## Themes
 
@@ -53,14 +70,18 @@ RP Shop's pages follow the active theme's colours and fonts. Themes can:
 
 ## Add-ons
 
-Add-ons use RP Shop's public hooks (payment gateways, order paid, coupons, checkout capture): for example RP Shop PayHere (payments) and RP Shop Cart Recovery (reminder emails). See AGENTS.md for the hook list.
+Add-ons use RP Shop's public hooks (payment gateways, order paid, coupons, checkout capture):
+- [RP Shop PayHere](https://github.com/mzrikaz/rpshop-payhere): card and wallet payments through PayHere.
+- [RP Shop Cart Recovery](https://github.com/mzrikaz/rpshop-cart-recovery): reminder emails for unfinished checkouts.
+
+The hook list for developers is in AGENTS.md.
 
 ## What it stores
 
 - WooCommerce's own tables and records: products, orders (post type shop_order), refunds, coupons, order items, shipping zones, tax rates, order stats, and the woocommerce_* options.
-- Its own tables: carts (visitor carts, cleaned up over time), order_notes, reviews, captures, refund_locks, payment_retries. They can be removed in Tools › Database after uninstalling.
-- Options named woocommerce_rpshop_*.
-- Orders keep the buyer's IP address and browser user agent, as WooCommerce does. They also keep a review-link token, the checkout session id and the ordered cart lines (RP Shop order meta, not shown publicly).
+- Its own tables: carts (visitor carts, cleaned up over time), order_notes, reviews, captures, refund_locks, payment_retries. When you delete the plugin, RustPress offers to remove them; leftovers can be removed in **Tools › Database**.
+- Options named woocommerce_rpshop_*. They sit with WooCommerce's settings and stay when the plugin is deleted, so WooCommerce data is never lost by accident.
+- Orders keep the buyer's IP address and browser user agent, as WooCommerce does. They also keep a review-link token, the checkout session id and the ordered cart lines (order meta, not shown publicly).
 - Customer accounts use the customer role and keep their saved addresses in user meta; email confirmation keeps a hashed token and the confirmed address in user meta.
 - Cookies: in cart mode, one holds the visitor's cart token (HttpOnly) and one only the item count for the menu badge. After a review link is opened, one holds a review pass for 2 hours.
 
@@ -75,14 +96,23 @@ Add-ons use RP Shop's public hooks (payment gateways, order paid, coupons, check
 
 ## FAQ
 
-**Do I need WooCommerce installed?** No. RP Shop reads the data WooCommerce left behind and takes its place.
+**Do I need WooCommerce installed?**
+No. RP Shop reads the data WooCommerce left behind and takes its place.
 
-**Can I go back to WooCommerce?** Products, orders, coupons, customers and shipping zones stay in WooCommerce's format, so WooCommerce can read them. Order notes, open carts and payment holds are kept in RP Shop's own tables and would not carry over.
+**Can I go back to WooCommerce later?**
+Products, orders, coupons, customers and shipping zones stay in WooCommerce's format, so WooCommerce can read them. Order notes, open carts and payment holds are kept in RP Shop's own tables and would not carry over.
 
-**Does it work without JavaScript?** Yes. Checkout, cart and account forms all post normally; JavaScript only adds live totals, steps and search.
+**Does checkout work without JavaScript?**
+Yes. Checkout, cart and account forms all post normally; JavaScript only adds live totals, steps and search.
 
-**Which payment methods are there?** Payment methods come as add-ons. RP Shop PayHere is available; the gateway hooks let others be built.
+**Which payment methods can I use?**
+Payment methods come as add-ons. RP Shop PayHere is available; the gateway hooks let others be built.
 
-## Licence
+**Can my theme change how the shop looks?**
+Yes. See Themes above: CSS properties, classes and template overrides.
 
-MIT. See LICENSE. The icon (icon.svg) is based on Lucide's shopping-bag icon (ISC licence); its notice is in LICENSE. Country and state codes and address rules match WooCommerce's lists so that existing orders keep matching.
+## Licence and credits
+
+MIT. See LICENSE. Made by [Witsberry Ltd](https://witsberry.com).
+
+The icon (icon.svg) is based on Lucide's shopping-bag icon (ISC licence); its notice is in LICENSE. Country and state codes and address rules match WooCommerce's lists so that existing orders keep matching.
