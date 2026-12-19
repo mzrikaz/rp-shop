@@ -26,15 +26,17 @@ It runs sandboxed (no server access beyond the permissions listed below) and wor
 - Reports: sales by day or month, by product, coupon and payment method, CSV export.
 - Coupons: percent or fixed amount, free shipping, expiry, minimum and maximum spend, product rules, usage limits, allowed emails.
 - Six order emails (New order, Cancelled order, Failed order, Order received, Order completed, Order refunded), each editable with a test send.
-- AI tools: the site's AI agents can create draft products (drafts only, never published) and read the store status, product options and shipping zones. Changing a product's status (publish, draft, private), deleting a product (permanent, no trash) and any shipping change wait for your approval.
+- AI tools: the site's AI agents can create draft products (drafts only, never published) and read the store status, product options and shipping zones. Changing a product's status (publish, draft, private), setting a product's photos, deleting a product (permanent, no trash) and any shipping change wait for your approval.
 
 ## Screenshots
 
-![Shop page with categories, product search and sale prices](screenshots/1.webp)
+Shown with the [Brisk](https://github.com/mzrikaz/brisk) theme.
 
-![Product page with gallery, quantity and Add to cart](screenshots/2.webp)
+![Shop page with product grid, sale prices and a sold-out label](screenshots/4.webp)
 
-![My account: sign in or create an account](screenshots/3.webp)
+![Product page with a sale price, quantity buttons and Add to cart](screenshots/2.webp)
+
+![My account: sign in](screenshots/3.webp)
 
 ## Requirements
 

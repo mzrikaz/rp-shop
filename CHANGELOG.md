@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.10
+- New screenshots, taken with the Brisk theme: checkout, shop, product page and My account.
+
 ## 0.24.9
 - Every page gives themes `shop_urls`: the addresses of the Shop, Cart, Checkout and My account pages. Themes can show the cart and account links even when their own page settings are empty (as after importing a theme demo).
 

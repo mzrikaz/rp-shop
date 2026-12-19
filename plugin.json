@@ -1,6 +1,6 @@
 {
   "name": "RP Shop",
-  "version": "0.24.9",
+  "version": "0.24.10",
   "description": "A RustPress plugin for online stores (WooCommerce alternative): products, cart, checkout, orders, coupons and shipping, on a new site or with your existing WooCommerce data.",
   "author": "Witsberry Ltd",
   "author_uri": "https://witsberry.com",
