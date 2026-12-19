@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.0
+- Payment add-ons can now show express buttons (Apple Pay, Google Pay, Link) on product, cart and checkout pages. RP Shop works out the price, shipping and tax for the address the wallet gives and creates the order, with the same rules as the checkout. Express orders pay the full price (coupons are used through the normal checkout) and never create an account: signed-in customers' orders go to their account, others buy as guests when guest checkout is on.
+- Themes that override the product, cart or checkout templates can place the buttons with `<div class="rps-express" data-rps-express="product" hidden></div>` (or cart, checkout).
+
 ## 0.27.0
 - Disputes (chargebacks) reported by a payment add-on such as Stripe are now shown on the order: when a dispute opens, the order goes On hold with a note and you are told; if you win, it goes back to its earlier status; if you lose, it becomes Failed and can no longer be paid. Each step is noted on the order.
 

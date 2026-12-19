@@ -60,6 +60,8 @@ safe('dashboard', () => require('./lib/dashboard.js').register(rp));
 safe('admin-badge', () => require('./lib/admin-badge.js').register(rp));
 // Payment contract for gateway add-ons; settings loader for amount checks.
 safe('gateways', () => require('./lib/gateways.js').register(rp, () => require('./lib/settings.js').load(rp)));
+// Express wallet orders for gateway add-ons: filters rpshop_express_quote / rpshop_express_order (lib/express.js).
+safe('express', () => require('./lib/express.js').register(rp));
 report(rp);
 
 rp.run();

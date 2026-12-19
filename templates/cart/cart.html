@@ -28,7 +28,8 @@
 <section class="rps-cart-totals" aria-labelledby="rps-cart-totals-title"><h2 id="rps-cart-totals-title">{{ __("Cart totals") }}</h2>
 <p class="rps-cart-subtotal"><span>{{ __("Subtotal") }}</span> <strong>{{ subtotal }}</strong></p>
 <p class="rps-help">{{ __("Shipping, taxes and coupons are worked out at checkout.") }}</p>
-{% if can_checkout %}<a class="rps-button" href="{{ checkout_url }}">{{ __("Proceed to checkout") }}</a>{% else %}<p class="rps-help">{{ __("Remove the out of stock products to continue.") }}</p>{% endif %}
+{% if can_checkout %}<a class="rps-button" href="{{ checkout_url }}">{{ __("Proceed to checkout") }}</a>
+<div class="rps-express" data-rps-express="cart" hidden></div>{% else %}<p class="rps-help">{{ __("Remove the out of stock products to continue.") }}</p>{% endif %}
 </section>
 {% endif %}
 </div>

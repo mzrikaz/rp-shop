@@ -3,6 +3,8 @@
    form#rps-checkout with data-quote, #rps-error, #rps-summary, #rps-state-wrap, data-rps-panel / -goto / -next /
    -total / -line, [data-rps-dec] [data-rps-inc], .rps-coupon-apply, [data-rps-account-fields] and every name="". #}
 <div class="rps-wrap{% if layout == "one-page" %} rps-wrap-wide{% endif %}">
+{# Express wallet buttons from a payment add-on (outside the form); empty and hidden without one. #}
+<div class="rps-express" data-rps-express="checkout" hidden></div>
 <form class="rps-checkout {% if layout == "one-page" %}rps-one-page{% else %}rps-two-step{% endif %}" id="rps-checkout" method="post" action="{{ action }}" novalidate data-quote="{{ quote_url }}">
 <input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_from" value="{{ from }}"><input type="hidden" name="rps_session" value="">{% if order_lines %}<input type="hidden" name="rps_lines" value="1">{% endif %}
 {% if layout == "one-page" %}

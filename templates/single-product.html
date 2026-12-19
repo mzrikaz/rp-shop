@@ -57,6 +57,8 @@
         {% else %}<input type="hidden" name="quantity" value="1">{% endif %}
         <button type="submit" class="rps-button">{% if shop and shop.buy_mode == "cart" %}{{ __("Add to cart") }}{% else %}{{ __("Buy now") }}{% endif %}</button>
       </form>
+      {# Express wallet buttons (Apple Pay, Google Pay...) from a payment add-on; empty and hidden without one. #}
+      <div class="rps-express" data-rps-express="product" hidden></div>
       {% else %}
       <p class="rps-stock-out">{{ __("Out of stock") }}</p>
       {% endif %}
