@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.25.4
+- The Shop menu and its Orders item show a count bubble when paid orders are waiting to be processed (status Processing), as WooCommerce does. Shown to staff who manage orders.
+- The "Shop sales" dashboard box starts with a "To process" card: the same count, marked "Needs attention" or "All done" (for staff who manage orders). The cards sit side by side and stack on narrow screens.
+
+## 0.25.3
+- The "Shop sales" dashboard box is now three cards with icons (Today, Last 7 days, Waiting for payment). Orders waiting for payment get a "Check these orders" label in the warning colour, or "None waiting" in green. It follows the admin colour scheme and dark mode, and stacks on phones.
+
+## 0.25.2
+- New dashboard box "Shop sales": sales today and in the last 7 days (after refunds, with the average order) and how many recent orders are waiting for payment, with buttons to Reports and Orders. Shown to people who can see Shop › Reports. It updates when orders are placed, change status or are refunded.
+
+## 0.25.1
+- Fixed: in Cart mode, a cart could keep its products after the order was paid (seen with Stripe card payments). The order received page now takes the paid order's products out of the cart if that had not happened yet, and the cart count in the menu follows. Your own thank-you page does the same.
+
+## 0.25.0
+- Refunds made in a payment provider's own dashboard (for example Stripe) are now recorded on the order when the payment add-on reports them: a refund entry, an order note, Refunded status when it covers the whole order, and the refund email. Each provider refund is recorded once, even when reported again.
+- Refunds made from the order screen now keep the provider's refund ID, so the provider's later report of the same refund is not recorded twice.
+- New action for add-ons when an order's status changes (for example, a card payment add-on can release a held payment when the order is cancelled).
+
 ## 0.24.10
 - New screenshots, taken with the Brisk theme: checkout, shop, product page and My account.
 

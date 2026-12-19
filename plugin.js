@@ -54,6 +54,10 @@ rp.onActivate(async () => {
 rp.onDeactivate(async () => {
   await rp.clearScheduledHook(require('./lib/product-price.js').HOOK);
 });
+// Dashboard widget "Shop sales" (lib/dashboard.js; Reports capability).
+safe('dashboard', () => require('./lib/dashboard.js').register(rp));
+// Count bubble on the Shop menu and Orders item: orders to process (lib/admin-badge.js; edit_shop_orders).
+safe('admin-badge', () => require('./lib/admin-badge.js').register(rp));
 // Payment contract for gateway add-ons; settings loader for amount checks.
 safe('gateways', () => require('./lib/gateways.js').register(rp, () => require('./lib/settings.js').load(rp)));
 report(rp);
