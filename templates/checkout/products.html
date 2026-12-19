@@ -1,9 +1,11 @@
-{# Products: cart mode (fixed quantities from the cart as hidden qty_<id>, checked again by the server) or the
-   product rows of a funnel form. checkout.js adds the − and + buttons and updates [data-rps-line] from the quote. #}
+{# Products: cart mode (fixed quantities from the cart as hidden qty_<id>, checked again by the server; the lines
+   and "Edit cart" show in the order summary, checkout/lines.html) or the product rows of a funnel form. A focused
+   /checkout/ (?add-to-cart, restore link) has no rows here: its quantity boxes are in the order lines.
+   checkout.js adds the − and + buttons and updates [data-rps-line] from the quote. #}
 {% if cart %}
 {% for l in cart.lines %}<input type="hidden" name="qty_{{ l.id }}" value="{{ l.qty }}">{% endfor %}
-<input type="hidden" name="rps_cart" value="1"><p class="rps-cart-edit"><a href="{{ cart.url }}">{{ __("Change your cart") }}</a></p>
-{% else %}
+<input type="hidden" name="rps_cart" value="1">
+{% elif products %}
 <section class="rps-section rps-products">
 <h3>{{ __("Your products") }}</h3>
 <div class="rps-products-head" aria-hidden="true"><span>{{ __("Product") }}</span><span>{{ __("Quantity") }}</span><span>{{ __("Price") }}</span></div>

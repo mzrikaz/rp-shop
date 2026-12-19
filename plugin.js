@@ -29,6 +29,8 @@ safe('product-box', () => require('./lib/admin/product-box.js').register(rp));
 safe('options-box', () => require('./lib/admin/options-box.js').register(rp));
 // AI tools (agents, MCP): product_options (read), create_product (draft), set_product_status + delete_product (ask).
 safe('ai-products', () => require('./lib/ai-products.js').register(rp));
+// set_product_images (ask): main image and gallery of an existing product.
+safe('ai-product-images', () => require('./lib/ai-product-images.js').register(rp));
 // Shipping: shipping_zones (read); save/delete zone and method (ask).
 safe('ai-shipping', () => require('./lib/ai-shipping.js').register(rp));
 safe('product-columns', () => require('./lib/admin/product-columns.js').register(rp));

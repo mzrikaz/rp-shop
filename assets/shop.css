@@ -100,6 +100,30 @@
 .rps-step-btn:hover:not(:disabled) { background: var(--rps-tab); }
 .rps-step-btn:active:not(:disabled) { background: var(--rps-line); }
 .rps-step-btn:disabled { color: var(--rps-step-num); cursor: not-allowed; }
+/* Order lines (focused /checkout/: cart, one product): photo | name, option, quantity | line price. Reset under
+   .rps-wrap so theme list styles (bullets, margins) don't leak in. */
+.rps-wrap .rps-order-lines { list-style: none; margin: 0 0 16px; padding: 0; }
+.rps-wrap .rps-order-line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: start; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rps-line); }
+.rps-order-line:first-child { padding-top: 0; }
+.rps-order-thumb { display: block; width: 64px; height: 64px; overflow: hidden; border-radius: var(--rps-radius); background: var(--rps-tab); }
+.rps-order-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rps-order-info { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.rps-order-name { font-weight: 600; color: var(--rps-ink); overflow-wrap: anywhere; }
+a.rps-order-name { text-decoration: none; }
+a.rps-order-name:hover { text-decoration: underline; }
+a.rps-order-name:focus-visible { outline: 3px solid var(--rps-focus); outline-offset: 2px; }
+.rps-order-option, .rps-order-qty { color: var(--rps-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.rps-order-qty-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+.rps-order-sub { text-align: end; font-weight: 600; white-space: nowrap; }
+.rps-order-sub del { display: block; color: var(--rps-muted); font-weight: 400; }
+.rps-order-sub ins { text-decoration: none; }
+/* Phones: the line price moves under the name, so the quantity box (140px) never squeezes it. */
+@media (max-width: 420px) {
+  .rps-wrap .rps-order-line { grid-template-columns: 56px minmax(0, 1fr); }
+  .rps-order-thumb { width: 56px; height: 56px; }
+  .rps-order-sub { grid-column: 2; text-align: start; }
+}
+.rps-cart-skipped { margin-bottom: 4px; }
 /* Coupon: field + Apply on one line */
 .rps-coupon { display: grid; gap: 4px; }
 .rps-coupon label { font-size: 0.875rem; font-weight: 600; }

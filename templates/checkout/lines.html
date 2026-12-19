@@ -1,0 +1,27 @@
+{# Order lines (lib/checkout-view.js orderLines), included by checkout/order.html. Only on a focused /checkout/
+   (cart, ?add-to-cart, restore link): the chosen products, never the whole catalog. Each line: {id, title, option,
+   full_title, qty, url, unit, unit_was, sub, sub_was, thumb {src, srcset, width, height, alt} or null, stepper {min, max, invalid}
+   or null}. Cart mode: no stepper (hidden qty_<id> come from products.html), "Edit cart" goes to cart.url.
+   checkout.js updates [data-rps-line] from the quote and drives .rps-stepper. The photo is decorative (the name
+   follows it), so alt is empty here; thumb.alt is there for themes that show the photo alone. #}
+{% if order_lines %}
+<ul class="rps-order-lines">
+{% for l in order_lines %}
+<li class="rps-order-line">
+<span class="rps-order-thumb">{% if l.thumb %}<img src="{{ l.thumb.src }}"{% if l.thumb.srcset %} srcset="{{ l.thumb.srcset }}" sizes="64px"{% endif %} alt=""{% if l.thumb.width and l.thumb.height %} width="{{ l.thumb.width }}" height="{{ l.thumb.height }}"{% endif %} loading="lazy" decoding="async">{% endif %}</span>
+<span class="rps-order-info">
+{% if l.url %}<a class="rps-order-name" href="{{ l.url }}">{{ l.title }}</a>{% else %}<span class="rps-order-name">{{ l.title }}</span>{% endif %}
+{% if l.option %}<span class="rps-order-option">{{ l.option }}</span>{% endif %}
+{% if l.stepper %}<span class="rps-order-qty-edit"><label class="rps-order-qty" for="rps-qty-{{ l.id }}">{{ __("Quantity") }}<span class="rps-visually-hidden">, {{ l.full_title }}</span></label>
+<span class="rps-stepper"><button type="button" class="rps-step-btn" data-rps-dec aria-controls="rps-qty-{{ l.id }}" aria-label="{{ __("One less: %s", l.full_title) }}" hidden>−</button><input id="rps-qty-{{ l.id }}" name="qty_{{ l.id }}" type="number" inputmode="numeric" min="{{ l.stepper.min }}" max="{{ l.stepper.max }}" step="1" value="{{ l.qty }}"{% if l.stepper.invalid %} aria-invalid="true" aria-describedby="rps-error"{% endif %}><button type="button" class="rps-step-btn" data-rps-inc aria-controls="rps-qty-{{ l.id }}" aria-label="{{ __("One more: %s", l.full_title) }}" hidden>+</button></span></span>
+{% else %}<span class="rps-order-qty">{{ __("Quantity: %s", l.qty) }}</span>{% endif %}
+</span>
+<span class="rps-order-sub" data-rps-line="{{ l.id }}" data-rps-unit="{{ l.unit }}" data-rps-unit-was="{{ l.unit_was }}">{% if l.sub_was %}<del><span class="rps-visually-hidden">{{ __("Was") }} </span>{{ l.sub_was }}</del> <ins><span class="rps-visually-hidden">{{ __("Now") }} </span>{{ l.sub }}</ins>{% else %}{{ l.sub }}{% endif %}</span>
+</li>
+{% endfor %}
+</ul>
+{% if cart %}
+{% if cart.skipped %}<p class="rps-help rps-cart-skipped">{{ __("Some products in your cart can't be bought right now and are not part of this order.") }}</p>{% endif %}
+<p class="rps-cart-edit"><a href="{{ cart.url }}">{{ __("Edit cart") }}</a></p>
+{% endif %}
+{% endif %}

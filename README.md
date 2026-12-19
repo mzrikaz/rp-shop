@@ -69,7 +69,11 @@ RP Shop's pages follow the active theme's colours and fonts, and take the full w
 - set the `--rps-*` CSS properties or style the `rps-*` classes;
 - override any template by copying it to `templates/plugins/rp-shop/<file>` in the theme;
 - read `shop_page` (cart, checkout or account) and `shop_cart_url` on shop pages, for example for a simpler checkout header;
+- on every page, read `shop_urls`: the addresses of the Shop, Cart, Checkout and My account pages (`shop`, `cart`, `checkout`, `account`; each is empty when that page is not set, and `cart` also when the store sells with Buy now), for example for header links that work without the theme's own page settings;
 - in the cart template (`cart/cart.html`), read `subtotal_amount` (the subtotal as a number, e.g. 42.5; 0 when the cart is empty), `item_count` (number of items) and `currency_decimals`, for example for a free-shipping progress bar. The subtotal is before coupons, shipping and tax, so treat the bar as a hint (checkout decides); out-of-stock products are not counted; these are not set when the store sells with Buy now (no cart);
+- on the checkout page, when it shows only the chosen products (the cart, or one product from a Buy now link), read `order_lines`: each has `id`, `title`, `option` (for example "Size: 50g"), `qty`, `unit`, `sub` (line price), `url` and `thumb` (`src`, `srcset`, `width`, `height`, `alt`, or empty when there is no photo). They show in the order summary (`checkout/lines.html`, included by `checkout/order.html`), with an "Edit cart" link to `cart.url` in Cart mode;
+- on product cards (Shop, category and tag pages, related products), read `image` and `image2`: each has `src`, `srcset`, `width`, `height` and `alt` (empty when the photo has no alt text), or is empty. `image2` is the first gallery photo that is not the main photo, for example for a second photo on hover; RP Shop's own templates don't show it;
+- on a simple product's page, read `post.data.price_minor` (the current price in minor units, for example 1350 for 13.50), `post.data.price_decimals` and `post.data.price_thousand_sep`, for example to show the total for the chosen quantity on the buy button. Products with options don't have them;
 - add `data-rps-search` to any select to make it searchable.
 
 ## Add-ons

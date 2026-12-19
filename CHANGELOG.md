@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.24.9
+- Every page gives themes `shop_urls`: the addresses of the Shop, Cart, Checkout and My account pages. Themes can show the cart and account links even when their own page settings are empty (as after importing a theme demo).
+
+## 0.24.8
+- Product cards give themes a second photo (the first gallery photo) and the photos' alt text, for example to show another view on hover. It loads with the other photos, so pages stay as fast.
+- New AI tool set_product_images: an agent can set a product's main photo and gallery from the media library. It waits for the owner's approval.
+- Product pages give themes the price in minor units (`price_minor`), the store's decimals (`price_decimals`) and thousands separator (`price_thousand_sep`), so a theme can show the total for the chosen quantity.
+- Saving a product no longer loses its price and stock changes when the media library can't be read for the gallery; only the gallery stays as it was.
+- Photos are accepted only when the media library says they are images.
+- Price separators are written exactly as set, and Shop › Settings refuses a $ in them (it could garble every price shown).
+
+## 0.24.7
+- The checkout shows only what the customer is buying: the products in their cart, or the one product from a Buy now link. Before, a Buy now link in Cart mode listed every product in the shop at quantity 0.
+- Each product shows in the order summary with its photo, name, option (for example the size), quantity and price. In Cart mode an "Edit cart" link goes back to the cart page, where quantities are changed. The summary then shows one Subtotal line instead of a line per product.
+- If some products in the cart can't be bought right now, the checkout says they are not part of this order.
+- A Buy now link for a product that is out of stock, or a product with options when none was chosen, now shows a short message with a link back to the product, instead of a list of all products.
+- Themes can show these lines their own way (see README, Themes).
+
 ## 0.24.6
 - Licence changed to GPL-2.0-or-later (0.24.5 and earlier were MIT).
 

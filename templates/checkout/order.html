@@ -1,8 +1,13 @@
-{# Your order: the summary table (checkout.js rebuilds #rps-summary from the quote with textContent) and the coupon
-   box (its Apply button is shown by checkout.js; without JavaScript the coupon applies when the order is placed). #}
-<section class="rps-section rps-summary" aria-live="polite">
+{# Your order: the order lines of a focused checkout (checkout/lines.html: order_lines, cart), the summary table
+   (checkout.js rebuilds #rps-summary from the quote with textContent; summary.rows [{label, value, cls}], summary.note,
+   summary.empty) and the coupon box (its Apply button is shown by checkout.js; without JavaScript the coupon applies
+   when the order is placed). Overriding this file: keep the lines.html include, #rps-summary and the field names. #}
+{# aria-live on #rps-summary only (subtotal and total are read out there); the order lines are not live, so one
+   quantity change is announced once. #}
+<section class="rps-section rps-summary">
 <h3 tabindex="-1">{{ __("Your order") }}</h3>
-<div id="rps-summary">
+{% include "plugins/rp-shop/templates/checkout/lines.html" %}
+<div id="rps-summary" aria-live="polite">
 {% if summary.empty %}<p class="rps-summary-empty">{{ summary.empty }}</p>
 {% else %}<table class="rps-summary-table"><tbody>{% for r in summary.rows %}<tr{% if r.cls %} class="{{ r.cls }}"{% endif %}><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>{% endfor %}</tbody></table>
 {% if summary.note %}<p class="rps-tax-note">{{ summary.note }}</p>{% endif %}{% endif %}

@@ -164,7 +164,7 @@
   if (sessionField) sessionField.value = tabId();
 
   // Only what the quote needs (never the account password or the nonce).
-  var QUOTE = ['coupon_code', 'rps_country', 'rps_state', 'rps_state_country', 'rps_email', 'rps_first_name', 'rps_last_name', 'rps_session', 'rps_from', 'rps_shipping_method'];
+  var QUOTE = ['coupon_code', 'rps_country', 'rps_state', 'rps_state_country', 'rps_email', 'rps_first_name', 'rps_last_name', 'rps_session', 'rps_from', 'rps_shipping_method', 'rps_lines'];
   function values() {
     var out = {};
     var data = new FormData(form);
