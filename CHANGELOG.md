@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.0
+- Disputes (chargebacks) reported by a payment add-on such as Stripe are now shown on the order: when a dispute opens, the order goes On hold with a note and you are told; if you win, it goes back to its earlier status; if you lose, it becomes Failed and can no longer be paid. Each step is noted on the order.
+
 ## 0.26.0
 - Payment add-ons can now answer for their older payment method names. For example, orders a WooCommerce store took with "stripe_ideal" can be refunded through RP Shop Stripe Gateway from the order screen. These older names never show as extra choices at checkout.
 
