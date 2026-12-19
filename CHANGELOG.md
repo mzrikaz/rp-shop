@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.26.0
+- Payment add-ons can now answer for their older payment method names. For example, orders a WooCommerce store took with "stripe_ideal" can be refunded through RP Shop Stripe Gateway from the order screen. These older names never show as extra choices at checkout.
+
 ## 0.25.4
 - The Shop menu and its Orders item show a count bubble when paid orders are waiting to be processed (status Processing), as WooCommerce does. Shown to staff who manage orders.
 - The "Shop sales" dashboard box starts with a "To process" card: the same count, marked "Needs attention" or "All done" (for staff who manage orders). The cards sit side by side and stack on narrow screens.
