@@ -1,10 +1,25 @@
-{# Saved cards from the payment gateways (filter rpshop_saved_methods). Needs `methods` [{gateway, id, label, expires}]. #}
-<h2>{{ __("Saved card") }}</h2>
-{% if not methods %}<p class="rps-notice">{{ __("You have no saved card. You can save one when you pay for your next order.") }}</p>
+{# Saved payment methods from the payment gateways (filter rpshop_saved_methods), and "Add a payment method" (0.30.0:
+   filter rpshop_add_method_form). Needs `methods` [{gateway, id, label, expires}], can_add, adding, add_forms
+   [{gateway, title, html}], add_url, card_url, added, add_failed, several. add_forms html is the gateway's own markup,
+   as on the payment page. #}
+<h2>{{ __("Payment methods") }}</h2>
+{% if added %}<p class="rps-notice rps-notice-success" role="status">{{ __("Payment method saved. Some bank debits show here once the bank confirms them.") }}</p>{% endif %}
+{% if add_failed %}<p class="rps-notice rps-notice-error" role="alert">{{ __("The payment method was not saved: the bank or card did not confirm it. Please try again or use another one.") }}</p>{% endif %}
+{% if not methods %}<p class="rps-notice">{{ __("You have no saved payment method. You can save one when you pay for an order, or add one here.") }}</p>
 {% else %}
 <ul class="rps-cards">
 {% for m in methods %}<li><span>{{ m.label }}{% if m.expires %} · {{ __("expires %s", m.expires) }}{% endif %}</span>
 <form method="post" action="{{ action }}"><input type="hidden" name="_wpnonce" value="{{ nonce }}"><input type="hidden" name="rps_action" value="remove_method"><input type="hidden" name="gateway" value="{{ m.gateway }}"><input type="hidden" name="method_id" value="{{ m.id }}">
 <button type="submit" class="rps-button rps-button-secondary">{{ __("Remove") }}<span class="rps-visually-hidden"> {{ m.label }}</span></button></form></li>{% endfor %}
 </ul>
+{% endif %}
+{% if adding %}
+<section class="rps-add-method" aria-labelledby="rps-add-method-title">
+<h3 id="rps-add-method-title">{{ __("Add a payment method") }}</h3>
+{% if add_forms %}{% for f in add_forms %}<div class="rps-add-method-form">{% if several and f.title %}<h4>{{ f.title }}</h4>{% endif %}{{ f.html|safe }}</div>{% endfor %}
+{% else %}<p class="rps-notice">{{ __("A payment method can't be added right now. Please try again later.") }}</p>{% endif %}
+<p><a href="{{ card_url }}">{{ __("Cancel") }}</a></p>
+</section>
+{% elif can_add %}
+<p><a class="rps-button" href="{{ add_url }}">{{ __("Add a payment method") }}</a></p>
 {% endif %}

@@ -40,7 +40,7 @@ Shown with the [Brisk](https://github.com/mzrikaz/brisk) theme.
 
 ## Requirements
 
-- RustPress 0.1.36 or later.
+- RustPress 0.1.39 or later.
 - No other plugin is required. Payment methods come as add-ons (see Add-ons).
 
 ## Installation

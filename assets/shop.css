@@ -423,6 +423,9 @@ a.rps-order-name:focus-visible { outline: 3px solid var(--rps-focus); outline-of
 .rps-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .rps-cards li { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--rps-line); border-radius: var(--rps-radius); }
 .rps-cards form { margin: 0; }
+.rps-add-method { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--rps-line); border-radius: var(--rps-radius); }
+.rps-add-method h3 { margin-top: 0; }
+.rps-add-method-form + .rps-add-method-form { margin-top: 1.5rem; }
 .rps-help { margin: 0; color: var(--rps-muted); font-size: 0.875rem; }
 .rps-field small { color: var(--rps-muted); font-size: 0.875rem; }
 .rps-check { display: flex; gap: 8px; align-items: flex-start; min-height: 44px; margin: 0; }

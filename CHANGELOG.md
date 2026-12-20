@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.31.0
+- Checkout reached from a "Buy now" link no longer offers "Back to cart" (that cart is empty); themes can show "Back to product" instead.
+- Payment add-ons can skip their scripts on an empty cart page (new filter rpshop_cart_count).
+- Fixed: a "finish your order" link from a reminder email, opened in a browser with an empty cart (Cart mode), showed "Your cart is currently empty" instead of the saved products.
+- US ZIP+4 codes (90210-1234) match ZIP rules written for the 5-digit ZIP, in tax rates and shipping zones.
+- Importing tax rates skips rates that are already there, so importing an export again doesn't double the list.
+- New Shop › Settings › Tax tab, as WooCommerce's: turn taxes on, say whether prices are entered with tax, choose which address tax follows (the customer's or the shop's), the tax class of shipping, and extra tax classes (Reduced rate, Zero rate...).
+- Tax rates per class with country, state, ZIP / postcode and city rules, rate, name, priority, compound and shipping. Several rates apply at once (one per priority), so a state rate and a county or city rate add up, as US sales tax needs. Import and export rates as CSV in WooCommerce's format.
+- Checkout, orders and emails show each tax by name (for example "CA State Tax" and "LA County Tax").
+- Products get a Tax status (taxable, shipping only, none) and Tax class in the product editor.
+- Shipping zones can now include states (for example "Alaska and Hawaii") and ZIP / postcode rules (exact, starts with 90*, or ranges 90210...90299). Zones with postcode rules moved from WooCommerce now work at checkout.
+- Payment add-ons can read their own order's lines and the shop address (for card data such as Stripe's Level 3).
+- RP Shop now hands the WooCommerce Stripe Gateway and WooCommerce PayHere names to RP Shop's own Stripe and PayHere add-ons (RustPress 0.1.39), so they own their old settings without the permission to read all site settings. Needs RustPress 0.1.39.
+
+## 0.30.0
+- My account › Payment methods (was "Saved card"): customers can add a payment method without buying, with the payment add-on's own secure form (for example Stripe: a card or a bank debit). Saved bank debits and other reusable methods show next to cards.
+- When a payment add-on stops a second charge for the same purchase, the order page says "We already received your payment for this order, so you were not charged again." Add-ons also hear when a customer sees their order's thank-you page.
+
+## 0.29.0
+- Fraud reviews reported by a payment add-on (for example Stripe Radar) are shown on the order: a paid order goes On hold with a note and you are told; when the provider approves the payment it goes back to Processing (or Completed). If the review ends another way (refunded, refunded as fraud), the order stays on hold with a note for you to decide. A payment that arrives while a review is open goes On hold instead of Processing; stock is kept for it and you get the new-order email, but the customer's order email waits until the payment is approved.
+- If a dispute is won while a fraud review is still open, the order stays on hold until the review is approved.
+- When you change an order's status yourself, a dispute or review closing later no longer moves it back to an earlier status.
+- Payment add-ons can show read-only status lines in their settings (Stripe shows its webhook and account status there).
+- Payment add-ons can add their own buttons to the order screen, for example "Re-check payment with Stripe".
+
 ## 0.28.0
 - Payment add-ons can now show express buttons (Apple Pay, Google Pay, Link) on product, cart and checkout pages. RP Shop works out the price, shipping and tax for the address the wallet gives and creates the order, with the same rules as the checkout. Express orders pay the full price (coupons are used through the normal checkout) and never create an account: signed-in customers' orders go to their account, others buy as guests when guest checkout is on.
 - Themes that override the product, cart or checkout templates can place the buttons with `<div class="rps-express" data-rps-express="product" hidden></div>` (or cart, checkout).

@@ -164,7 +164,8 @@
   if (sessionField) sessionField.value = tabId();
 
   // Only what the quote needs (never the account password or the nonce).
-  var QUOTE = ['coupon_code', 'rps_country', 'rps_state', 'rps_state_country', 'rps_email', 'rps_first_name', 'rps_last_name', 'rps_session', 'rps_from', 'rps_shipping_method', 'rps_lines'];
+  // rps_postcode, rps_city (0.31.0): shipping zones and tax rates can depend on them.
+  var QUOTE = ['coupon_code', 'rps_country', 'rps_state', 'rps_state_country', 'rps_postcode', 'rps_city', 'rps_email', 'rps_first_name', 'rps_last_name', 'rps_session', 'rps_from', 'rps_shipping_method', 'rps_lines'];
   function values() {
     var out = {};
     var data = new FormData(form);
@@ -462,7 +463,7 @@
 
   form.addEventListener('change', function (e) {
     var n = e.target && e.target.name ? e.target.name : '';
-    if (n.indexOf('qty_') === 0 || n === 'coupon_code' || n === 'rps_country' || n === 'rps_state' || n === 'rps_email' || n === 'rps_shipping_method') later();
+    if (n.indexOf('qty_') === 0 || n === 'coupon_code' || n === 'rps_country' || n === 'rps_state' || n === 'rps_postcode' || n === 'rps_city' || n === 'rps_email' || n === 'rps_shipping_method') later();
   });
   // Typing a quantity updates the price without leaving the field.
   form.addEventListener('input', function (e) {

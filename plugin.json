@@ -1,6 +1,6 @@
 {
   "name": "RP Shop",
-  "version": "0.28.0",
+  "version": "0.31.0",
   "description": "A RustPress plugin for online stores (WooCommerce alternative): products, cart, checkout, orders, coupons and shipping, on a new site or with your existing WooCommerce data.",
   "author": "Witsberry Ltd",
   "author_uri": "https://witsberry.com",
@@ -10,6 +10,8 @@
   "runtime": "js",
   "entry": "plugin.js",
   "takes_over": ["woocommerce"],
+  "hands_out": ["woocommerce_stripe", "woocommerce-gateway-stripe", "woocommerce_payhere"],
+  "requires_rustpress": "0.1.39",
   "permissions": ["content:read", "content:write", "options", "tables", "mail", "admin", "users"],
   "tables": [
     "woocommerce_order_items",
@@ -18,6 +20,8 @@
     "woocommerce_shipping_zone_locations",
     "woocommerce_shipping_zone_methods",
     "woocommerce_tax_rates",
+    "woocommerce_tax_rate_locations",
+    "wc_tax_rate_classes",
     "wc_order_stats"
   ]
 }
